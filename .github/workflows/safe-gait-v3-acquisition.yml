@@ -30,6 +30,26 @@ jobs:
           python SAFE-GAIT/tools/audit_fogstar_v3_csv.py \
             --data-root "$RUNNER_TEMP/fogstar-v3" \
             --output "$RUNNER_TEMP/fogstar-v3/fogstar_v3_structure_audit.json"
+      - name: Retrieve and checksum publisher analytics notebook
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, urllib.request
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "fogstar-v3"
+          with urllib.request.urlopen("https://zenodo.org/api/records/17838806", timeout=60) as response:
+              metadata = json.load(response)
+          entry = next(f for f in metadata["files"] if f["key"] == "FoG_Star_Analytics.ipynb")
+          url = entry["links"]["self"]
+          if not url.startswith("https://zenodo.org/"):
+              raise ValueError("Unexpected notebook URL")
+          with urllib.request.urlopen(url, timeout=120) as response:
+              raw = response.read(20000001)
+          if len(raw) != entry["size"] or len(raw) > 20000000 or "md5:" + hashlib.md5(raw).hexdigest() != entry["checksum"]:
+              raise ValueError("Notebook integrity mismatch")
+          notebook = json.loads(raw)
+          # Export code only, never execute cells or export notebook outputs.
+          code = [{"cell": i, "source": c["source"]} for i,c in enumerate(notebook["cells"]) if c["cell_type"] == "code"]
+          (root / "publisher_notebook_code.json").write_text(json.dumps({"publisher_md5":entry["checksum"],"sha256":hashlib.sha256(raw).hexdigest(),"cells":code}, indent=2))
+          PY
       - name: Publish integrity summary
         run: |
           python - <<'PY'
@@ -55,5 +75,6 @@ jobs:
             ${{ runner.temp }}/fogstar-v3/fogstar_v3_acquisition_manifest.json
             ${{ runner.temp }}/fogstar-v3/fogstar_v3_structure_audit.json
             ${{ runner.temp }}/fogstar-v3/README.txt
+            ${{ runner.temp }}/fogstar-v3/publisher_notebook_code.json
           if-no-files-found: warn
           retention-days: 30
