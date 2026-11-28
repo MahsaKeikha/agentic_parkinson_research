@@ -1,0 +1,18 @@
+# FoG-STAR v3 acquisition evidence
+
+Source: https://zenodo.org/records/17838806 (DOI 10.5281/zenodo.17838806).
+Acquisition: 2026-11-11T06:59:15.334553+00:00.
+Actions run: https://github.com/MahsaKeikha/agentic_parkinson_research/actions/runs/42976139434
+Artifact ID: 13836075254. Archive SHA-256 independently recomputed on 2026-11-28 and matched GitHub metadata: `615eef3213468afec23672b2fd25396a9ce23ffe83c05141ce4003cb4e8add09`.
+
+| File | Bytes | Recorded publisher MD5 | Recorded SHA-256 |
+|---|---:|---|---|
+| README.txt | 4734 | 5b424641b0fcf2780037c0e9e838ae10 | f05cbd9d64169a2cd6a1afc56c2bb9813eec5e21e3f8a02ffcb11b874d3daf2b |
+| clinical_data.csv | 698 | 8b9a2339c8fcb8eaa470bcb1784d31c5 | 91aa90f70e25d33d395077d21f2291de202809fecae0ff680f1522f942f5ead5 |
+| sensor_data.csv | 119629580 | 952a37ab147da35e6d4e7a1e9bac44cb | 888875133fef386affddd0a5864f122d527d8d7bc588a69905cc0871bef53477 |
+
+The acquisition manifest reports publisher MD5 matches; raw bytes were not independently rehashed during archive inspection. These are historical reproducibility pins, not independent publisher attestations.
+
+The structural audit reports 22 sensor and clinical participants, 329027 sensor rows, 64327 positive and 264700 negative labels, 106 subject/session/task combinations, zero nonincreasing timestamp boundaries and 101 binary positive runs in file order. Published counts are 22 participants, 329027 rows and 101 expert episodes. Equality of episode counts does not establish episode correspondence. Expert episode reconciliation remains NOT VERIFIED and scientific release approval is false.
+
+Before reporting full-dataset event performance, verify annotation semantics and recording boundaries against the official README, reconcile episode identity and boundaries, and retain the evaluation manifest and aggregate results. Do not substitute raw binary runs for independently established clinical episodes or treat acquisition as completed model evaluation.
