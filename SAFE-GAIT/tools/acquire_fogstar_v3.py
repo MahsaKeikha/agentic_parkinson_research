@@ -22,6 +22,13 @@ API = "https://zenodo.org/api/records/17838806"
 RECORD = "https://zenodo.org/records/17838806"
 REQUIRED = {"sensor_data.csv", "clinical_data.csv", "README.txt"}
 MAX_FILE_BYTES = 500_000_000
+# Reproducibility pins from inspected Actions artifact 13836075254, run 42976139434.
+# These are historical acquisition hashes, NOT independent publisher attestations.
+ACQUISITION_SHA256 = {
+    "README.txt": "f05cbd9d64169a2cd6a1afc56c2bb9813eec5e21e3f8a02ffcb11b874d3daf2b",
+    "clinical_data.csv": "91aa90f70e25d33d395077d21f2291de202809fecae0ff680f1522f942f5ead5",
+    "sensor_data.csv": "888875133fef386affddd0a5864f122d527d8d7bc588a69905cc0871bef53477",
+}
 # No independent hash pin is asserted until it is verified from the publisher.
 # Zenodo API checksums are checked against downloaded bytes, but are not an
 # independent trust anchor. An external signed/archived pin is still needed.
@@ -83,8 +90,11 @@ def acquire(root, metadata=None):
                 os.replace(tmp, dest)
             finally:
                 tmp.unlink(missing_ok=True)
+        actual_sha256 = digest_file(dest, "sha256")
+        if actual_sha256 != ACQUISITION_SHA256[name]:
+            raise ValueError(f"{name}: differs from archived acquisition SHA-256")
         entries.append({"path": name, "size_bytes": expected_bytes,
-                        "sha256": digest_file(dest, "sha256"),
+                        "sha256": actual_sha256,
                         "zenodo_md5": expected})
     manifest = {"dataset": "FoG-STAR", "version": "v3",
                 "source_record": RECORD, "record_id": 17838806,
