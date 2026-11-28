@@ -54,5 +54,6 @@ jobs:
           path: |
             ${{ runner.temp }}/fogstar-v3/fogstar_v3_acquisition_manifest.json
             ${{ runner.temp }}/fogstar-v3/fogstar_v3_structure_audit.json
+            ${{ runner.temp }}/fogstar-v3/README.txt
           if-no-files-found: warn
           retention-days: 30
