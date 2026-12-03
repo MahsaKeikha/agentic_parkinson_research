@@ -51,6 +51,8 @@ jobs:
           if len(list(dest.glob("S??R??.txt"))) != 17:
               raise ValueError("Expected 17 original Daphnet recordings")
           PY
+      # Verified run 47002646624: native median timestamp increments are 1/60,
+      # consistent with seconds, not milliseconds. Keep the sampling-rate gate.
       - name: Execute full-release evaluation
         run: |
           python - <<'PY'
@@ -59,7 +61,7 @@ jobs:
           manifest = {"sensor":{"md5":"952a37ab147da35e6d4e7a1e9bac44cb","rows":329027,"columns":31},"clinical":{"md5":"8b9a2339c8fcb8eaa470bcb1784d31c5","rows":22,"columns":10},"subject_count":22}
           (root/"expected.json").write_text(json.dumps(manifest))
           PY
-          python SAFE-GAIT/run_verified_v3.py --sensor-data "$RUNNER_TEMP/fogstar/sensor_data.csv" --clinical-data "$RUNNER_TEMP/fogstar/clinical_data.csv" --manifest "$RUNNER_TEMP/expected.json" --daphnet-dir "$RUNNER_TEMP/daphnet" --timestamp-unit ms --out "$RUNNER_TEMP/results"
+          python SAFE-GAIT/run_verified_v3.py --sensor-data "$RUNNER_TEMP/fogstar/sensor_data.csv" --clinical-data "$RUNNER_TEMP/fogstar/clinical_data.csv" --manifest "$RUNNER_TEMP/expected.json" --daphnet-dir "$RUNNER_TEMP/daphnet" --timestamp-unit s --out "$RUNNER_TEMP/results"
       - name: Retain explicit evaluation outputs and acquisition manifest
         if: always()
         uses: actions/upload-artifact@v4
