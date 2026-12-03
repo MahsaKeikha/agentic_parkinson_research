@@ -1,0 +1,80 @@
+name: SAFE-GAIT Full V3 Exploratory Evaluation
+on:
+  workflow_dispatch:
+  push:
+    branches: [safe-gait-research]
+    paths:
+      - '.github/workflows/safe-gait-full-v3.yml'
+      - 'SAFE-GAIT/run_verified_v3.py'
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install scientific dependencies
+        run: |
+          python -m pip install numpy==1.26.4 pandas==2.2.3 scikit-learn==1.5.2
+          mkdir -p "$RUNNER_TEMP/results"
+          python -m pip freeze > "$RUNNER_TEMP/results/environment.txt"
+      - name: Acquire checksum-verified target
+        run: python SAFE-GAIT/tools/acquire_fogstar_v3.py --data-root "$RUNNER_TEMP/fogstar"
+      - name: Acquire original UCI Daphnet source
+        run: |
+          curl --fail --location --retry 3 --max-time 300 https://archive.ics.uci.edu/static/public/245/daphnet+freezing+of+gait.zip -o "$RUNNER_TEMP/daphnet.zip"
+          sha256sum "$RUNNER_TEMP/daphnet.zip" > "$RUNNER_TEMP/results/daphnet_archive.sha256"
+          python - <<'PY'
+          import os, pathlib, re, zipfile, io
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          dest = root / "daphnet"
+          dest.mkdir()
+          def extract(z, depth=0):
+              for item in z.infolist():
+                  name = pathlib.PurePosixPath(item.filename).name
+                  if re.fullmatch(r"S\d\dR\d\d\.txt", name):
+                      if (dest/name).exists():
+                          raise ValueError("Duplicate recording")
+                      (dest/name).write_bytes(z.read(item))
+                  elif name.lower().endswith(".zip") and depth < 2 and item.file_size < 300_000_000:
+                      with zipfile.ZipFile(io.BytesIO(z.read(item))) as nested:
+                          extract(nested, depth+1)
+          with zipfile.ZipFile(root/"daphnet.zip") as archive:
+              extract(archive)
+          if len(list(dest.glob("S??R??.txt"))) != 17:
+              raise ValueError("Expected 17 original Daphnet recordings")
+          PY
+      - name: Execute full-release evaluation
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          manifest = {"sensor":{"md5":"952a37ab147da35e6d4e7a1e9bac44cb","rows":329027,"columns":31},"clinical":{"md5":"8b9a2339c8fcb8eaa470bcb1784d31c5","rows":22,"columns":10},"subject_count":22}
+          (root/"expected.json").write_text(json.dumps(manifest))
+          PY
+          python SAFE-GAIT/run_verified_v3.py --sensor-data "$RUNNER_TEMP/fogstar/sensor_data.csv" --clinical-data "$RUNNER_TEMP/fogstar/clinical_data.csv" --manifest "$RUNNER_TEMP/expected.json" --daphnet-dir "$RUNNER_TEMP/daphnet" --timestamp-unit ms --out "$RUNNER_TEMP/results"
+      - name: Retain explicit evaluation outputs and acquisition manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: safe-gait-full-v3-evidence
+          path: |
+            ${{ runner.temp }}/results/environment.txt
+            ${{ runner.temp }}/results/daphnet_archive.sha256
+            ${{ runner.temp }}/results/manifest_check.json
+            ${{ runner.temp }}/results/experiment_run_manifest.json
+            ${{ runner.temp }}/results/cross_dataset_shift.json
+            ${{ runner.temp }}/results/cross_dataset_invariant.json
+            ${{ runner.temp }}/results/cross_dataset_events.json
+            ${{ runner.temp }}/results/frequency_comparator.json
+            ${{ runner.temp }}/results/clustered_event_uncertainty.json
+            ${{ runner.temp }}/fogstar/fogstar_v3_acquisition_manifest.json
+          if-no-files-found: warn
+          retention-days: 90
