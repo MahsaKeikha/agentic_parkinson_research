@@ -28,3 +28,11 @@ No autonomous physical contact, lifting, fall catching, medication decisions or 
 
 ## Open decisions
 Robot platform, sensing hardware, operating environment, clinical collaborators, budget and intended regulatory classification are not yet selected. A non-contact mobile embodiment is a proposed starting point, not a final hardware commitment.
+
+## Implemented runtime assurance milestone
+
+- [Temporal supervisor](temporal_supervisor.py): latched startup and fault stop, explicit reset, monotonic clock checks, observation age, illustrative speed-dependent separation, consent, uncertainty, temporal confirmation and cue refractory interval.
+- [Regression suite](test_temporal_supervisor.py): five test methods covering startup, faults, timing, confirmation and consent. [Successful CI run](https://github.com/MahsaKeikha/agentic_parkinson_research/actions/runs/47155657768).
+- [Interactive engineering laboratory](https://mahsakeikha.github.io/agentic_parkinson_research/physical-ai.html#runtime-assurance): browser-based visualization of the separation inequality, not a complete state-machine implementation.
+
+The prototype always denies motion authorization. Timing checks operate only when step is invoked, so an external independent watchdog is required for real hardware. Braking assumptions and separation limits are illustrative. Next engineering milestones: typed ROS 2 messages, independent watchdog integration, synthetic trajectory replay, sensor disagreement handling, scenario coverage, and hardware-specific risk assessment.
