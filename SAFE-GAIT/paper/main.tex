@@ -75,6 +75,37 @@ Magnitude + abstention & Not reported & 0/28 label-runs\\
 \end{table}
 
 The magnitude-only model produced six unmatched alerts (9.03 per recorded hour), versus five (7.52/hour) after abstention at selected source-retention settings. No reference runs were matched under the historical replay convention. Pooled calibration flagged 6/9 target participants; individual-participant calibration flagged 1/9.
+\subsection{Full-release exploratory results}
+The checksum-matched retained evaluation artifact contains 18,052 source windows from ten participants and 4,917 target windows from 22 participants (998 positive windows). Table~\ref{tab:fullv3} summarizes the reported discrimination and fixed-threshold sensitivity. The spectral adaptation improves target ranking relative to the time-domain baselines, but its sensitivity remains low. These are artifact-derived estimates; independent source-code and event-matching review remains outstanding.
+\begin{table}[t]
+\caption{Full-release exploratory window classification. Source AUROC is the unweighted mean of five grouped folds. Target metrics are pooled.}
+\label{tab:fullv3}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Features & Src. AUC & Tgt. AUC & AP & Sens. \\
+\midrule
+Axis/magnitude & .751 & .383 & .174 & .000 \\
+Magnitude & .816 & .419 & .188 & .003 \\
+Spectral & .825 & .660 & .321 & .015 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The magnitude-policy event replay reports 101 operational reference runs across 16 event-positive participants and 5,483.78 seconds of annotated exposure. Without rejection, three runs were matched and eight alerts unmatched. Both the 80 and 90 percent source-retention gates remove all matched events while reducing unmatched alerts to six. Participant-macro recall is 1.875 percent without rejection and zero for both gates. Pooled recall is 2.97 percent without rejection (participant bootstrap percentile interval 0 to 9.68 percent, 2,000 replicates, seed 2026). The zero empirical bootstrap estimates for the gated policies should not be interpreted as evidence of zero population recall.
+\begin{table}[t]
+\caption{Full-release operational event replay, selected policies. Gates labeled by source retention; target rejection is measured separately.}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Matches & Misses & FP/h & Reject \\
+\midrule
+No gate & 3 & 98 & 5.25 & 0.0\% \\
+80\% gate & 0 & 101 & 3.94 & 26.07\% \\
+90\% gate & 0 & 101 & 3.94 & 18.67\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+The full-release artifact was retrieved and its archive SHA-256 matched the recorded digest. Its identifier is 15676237782. These results are exploratory, not an independent external validation, and the reference runs are not independently reconciled clinical episodes.
 \section{Discussion}
 \subsection{Source discrimination is not deployment reliability}
 The higher source AUROC of the magnitude representation did not translate into useful target detection at the fixed operating threshold. This result is consistent with the possibility that sensor placement and task context alter the relationship between measured acceleration and FoG labels. The experiment cannot isolate which factor caused the failure. It also cannot establish that alternative sensor placements, algorithms, or recalibrated policies would fail.
