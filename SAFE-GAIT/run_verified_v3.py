@@ -71,7 +71,7 @@ def plan(report, *, timestamp_unit, source_dir):
     medians=[g.get("median_positive_time_step") for g in groups if g.get("median_positive_time_step") is not None]
     scale = 0.001 if timestamp_unit == "ms" else 1.0
     if not medians or not all(0.01 <= x * scale <= 0.025 for x in medians):
-        raise ValueError("Sensor timestamps inconsistent with nominal 60 Hz in seconds")
+        raise ValueError(f"Sensor timestamps inconsistent with nominal 60 Hz in seconds; declared unit={timestamp_unit}; observed group median steps (native units)={sorted(set(medians))}")
     return [
         "cross_dataset.py",
         "cross_dataset_invariant.py",
