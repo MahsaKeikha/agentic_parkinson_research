@@ -1,10 +1,25 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research evidence and progress | SAFE-GAIT</title><meta name="description" content="Traceable SAFE-GAIT experiments, research documentation and robotics development."><link rel="stylesheet" href="safe-gait.css?v=4"><link rel="stylesheet" href="research-platform.css?v=4"><link rel="stylesheet" href="evidence-register.css?v=4"><link rel="stylesheet" href="atlas-research.css?v=2"><script src="research-inspectors.js?v=1" defer></script></head><body class="atlas-research"><a class="skip" href="#main">Skip to content</a><nav class="site-nav" aria-label="Main navigation">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research evidence and progress | SAFE-GAIT</title><meta name="description" content="Traceable SAFE-GAIT experiments, research documentation and robotics development."><link rel="stylesheet" href="safe-gait.css?v=4"><link rel="stylesheet" href="research-platform.css?v=4"><link rel="stylesheet" href="evidence-register.css?v=4"><link rel="stylesheet" href="atlas-research.css?v=2"><script src="research-inspectors.js?v=1" defer></script><link rel="stylesheet" href="research-workspace.css"><script src="research-workspace.js" defer></script>
+</head><body class="atlas-research research-workspace"><a class="skip" href="#main">Skip to content</a><nav class="site-nav" aria-label="Main navigation">
 <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span>SAFE-GAIT</a><div class="nav-links"><a href="index.html">Overview</a><a href="physical-ai.html">Physical AI</a><a href="evidence.html" aria-current="page">Evidence</a><a href="index.html#methods">Methods</a></div><a class="source" href="https://github.com/MahsaKeikha/agentic_parkinson_research/tree/safe-gait-research/SAFE-GAIT">GitHub</a></nav><main id="main"><header class="hero hero-evidence">
 <img class="hero-img" src="assets/evidence-frontier.webp" alt="" fetchpriority="high" width="1700" height="725">
 <div class="hero-copy"><p class="eyebrow">Open science / Evidence register</p><h1>Research</h1><p class="research-hero-subtitle">evidence register</p><p class="lead">Inspect the executed experiments, dataset provenance, source code and development milestones. The evidence register distinguishes exploratory results from scientific validation.</p>
 <div class="actions"><a class="action primary" href="#experiments">Executed experiments</a><a class="action" href="index.html#resources">Reproducibility</a></div></div>
 <span class="image-label">Concept visualization</span>
-</header><section id="evidence-browser" aria-labelledby="evidence-browser-title">
+</header>
+<nav class="workspace-map" aria-label="Explore this page">
+  <div class="workspace-map-index">
+    <h2>Explore the research</h2>
+    <div class="workspace-routes"><a href="#evidence-browser" data-image="assets/evidence-calibration.webp" data-description="Filter the claims by record status and find the corresponding artifacts.">Evidence browser</a>
+<a href="#experiments" data-image="assets/motion-lab.webp" data-description="Inspect the executed workflow, dataset provenance and open review work.">Experiments</a>
+<a href="#evidence-robotics" data-image="assets/physical-ai-platform.webp" data-description="Compare the proposed architecture and the planned engineering milestones.">Robotics</a>
+<a href="#evidence-manuscript" data-image="assets/reproducibility-lab.webp" data-description="Inspect manuscript status and the reproducible workflow record.">Publication</a></div>
+  </div>
+  <div class="workspace-preview" hidden>
+    <img src="assets/evidence-calibration.webp" alt="" width="480" height="240" loading="lazy">
+    <div><strong>Evidence browser</strong><p>Filter the claims by record status and find the corresponding artifacts.</p><a class="workspace-open" href="#evidence-browser">Open section ↗</a></div>
+  </div>
+</nav>
+<section id="evidence-browser" aria-labelledby="evidence-browser-title">
   <header class="research-deck-heading"><div><p class="eyebrow">Traceable research records</p><h2 id="evidence-browser-title">Find the evidence behind each claim.</h2></div><p>Filter the register by dataset, experiment, or development stage.</p></header>
   <div class="evidence-browser-controls"><label>Search records<input id="evidence-query" type="search" placeholder="Try provenance or workflow"></label><label>Record status<select id="evidence-status"><option value="">All statuses</option><option value="recorded">Recorded</option><option value="pending">Review pending</option><option value="proposed">Proposed</option></select></label><button type="button" id="evidence-clear">Reset filters</button></div>
   <p id="evidence-count" role="status"></p>

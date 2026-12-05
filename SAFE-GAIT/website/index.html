@@ -11,8 +11,9 @@
 <meta property="og:description" content="A reproducible research project investigating when distribution-shift warnings fail in wearable gait monitoring.">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ResearchProject","name":"SAFE-GAIT","description":"Exploratory research on distribution shift and wearable freezing-of-gait detection in Parkinson's disease.","keywords":["Parkinson's disease","freezing of gait","wearable sensors","trustworthy AI","distribution shift","cross-dataset validation"],"url":"https://github.com/MahsaKeikha/agentic_parkinson_research/tree/safe-gait-research/SAFE-GAIT"}</script>
-<link rel="stylesheet" href="safe-gait.css?v=4"><link rel="stylesheet" href="research-platform.css?v=4"><link rel="stylesheet" href="methodology.css?v=4"><script src="methodology.js" defer></script><link rel="stylesheet" href="reproducibility.css"><link rel="stylesheet" href="signal-lab.css?v=1"><script src="signal-lab.js?v=1" defer></script><link rel="stylesheet" href="atlas-research.css?v=2"><script src="research-inspectors.js?v=1" defer></script></head>
-<body class="atlas-research">
+<link rel="stylesheet" href="safe-gait.css?v=4"><link rel="stylesheet" href="research-platform.css?v=4"><link rel="stylesheet" href="methodology.css?v=4"><script src="methodology.js" defer></script><link rel="stylesheet" href="reproducibility.css"><link rel="stylesheet" href="signal-lab.css?v=1"><script src="signal-lab.js?v=1" defer></script><link rel="stylesheet" href="atlas-research.css?v=2"><script src="research-inspectors.js?v=1" defer></script><link rel="stylesheet" href="research-workspace.css"><script src="research-workspace.js" defer></script>
+</head>
+<body class="atlas-research research-workspace">
 <a class="skip" href="#main">Skip to content</a><nav class="site-nav" aria-label="Main navigation">
 <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span>SAFE-GAIT</a><div class="nav-links"><a href="index.html" aria-current="page">Overview</a><a href="physical-ai.html">Physical AI</a><a href="evidence.html">Evidence</a><a href="index.html#methods">Methods</a></div><a class="source" href="https://github.com/MahsaKeikha/agentic_parkinson_research/tree/safe-gait-research/SAFE-GAIT">GitHub</a></nav>
 <main id="main">
@@ -22,9 +23,23 @@
 <div class="actions"><a class="action primary" href="#signal-lab">Enter the signal lab</a><a class="action" href="physical-ai.html">Explore Physical AI ↗</a></div></div>
 <span class="image-label">Concept visualization</span>
 </header>
-<nav class="section-links signal-index" aria-label="On this page">
-  <a href="#signal-lab">Signal lab</a><a href="#methods">Methods</a><a href="#data">Datasets</a><a href="#figures">Figures</a><a href="#resources">Publication</a>
+<nav class="workspace-map" aria-label="Explore this page">
+  <div class="workspace-map-index">
+    <h2>Explore the research</h2>
+    <div class="workspace-routes"><a href="#signal-lab" data-image="assets/imu.webp" data-description="Change a synthetic wearable signal and inspect what the illustrative policy decides.">Signal lab</a>
+<a href="#physical-research" data-image="assets/actuator.webp" data-description="Connect wearable observations to the proposed robotics supervisor.">Physical research</a>
+<a href="#methods" data-image="assets/methods-sensor.webp" data-description="Trace the fixed source policy, causal scoring and event audit.">Methods</a>
+<a href="#data" data-image="assets/evidence-calibration.webp" data-description="Compare the source and external-target datasets and inspect their annotations.">Data provenance</a>
+<a href="#figures" data-image="assets/motion-lab.webp" data-description="Inspect the published figure views for the external target dataset.">Dataset figures</a>
+<a href="#resources" data-image="assets/reproducibility-lab.webp" data-description="Find the archived workflow, research materials and publication status.">Reproducibility</a></div>
+  </div>
+  <div class="workspace-preview" hidden>
+    <img src="assets/imu.webp" alt="" width="480" height="240" loading="lazy">
+    <div><strong>Signal lab</strong><p>Change a synthetic wearable signal and inspect what the illustrative policy decides.</p><a class="workspace-open" href="#signal-lab">Open section ↗</a></div>
+  </div>
 </nav>
+
+
 <section id="signal-lab" class="signal-lab" aria-labelledby="signal-lab-title">
   <header class="signal-head"><div><p class="eyebrow">Interactive synthetic replay</p><h2 id="signal-lab-title">Follow the signal to a decision.</h2></div>
   <p>Compare clean input, distribution shift, and missing data. Scrub across eight synthetic windows to inspect what the quality gate does.</p></header>
@@ -57,7 +72,7 @@
     </div>
   </div>
 </section>
-<section class="signal-research">
+<section id="physical-research" class="signal-research">
   <div class="signal-head"><div><p class="eyebrow">Research program</p><h2>From wearable sensing to robotic supervision.</h2></div><p id="status">Exploratory research. Full-release evaluation and the manuscript are in progress. Clinical efficacy and deployment safety have not been established.</p></div>
   <div class="research-deck" data-research-deck>
 <article data-deck-panel data-label="System architecture" id="program-architecture"><img src="assets/actuator.webp" alt="Concept assistive robotics actuator" loading="lazy" decoding="async"><div><h3>Inspect the physical architecture</h3><p>Trace the handoff from wearable sensing to the independent supervisor and planned robotic embodiment.</p><a href="physical-ai.html#architecture">Inspect the architecture ↗</a></div></article>
