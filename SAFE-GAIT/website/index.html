@@ -7,25 +7,65 @@
 <meta name="description" content="SAFE-GAIT investigates distribution shift, selective prediction and event-level reliability in wearable freezing-of-gait detection for Parkinson's disease. Explore the research methodology, datasets and reproducibility resources.">
 <meta name="robots" content="index,follow">
 <meta property="og:title" content="SAFE-GAIT | Trustworthy AI for Parkinson's Freezing-of-Gait Research">
+<meta property="og:image" content="https://mahsakeikha.github.io/agentic_parkinson_research/assets/safe-gait-frontier.webp">
 <meta property="og:description" content="A reproducible research project investigating when distribution-shift warnings fail in wearable gait monitoring.">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ResearchProject","name":"SAFE-GAIT","description":"Exploratory research on distribution shift and wearable freezing-of-gait detection in Parkinson's disease.","keywords":["Parkinson's disease","freezing of gait","wearable sensors","trustworthy AI","distribution shift","cross-dataset validation"],"url":"https://github.com/MahsaKeikha/agentic_parkinson_research/tree/safe-gait-research/SAFE-GAIT"}</script>
-<link rel="stylesheet" href="safe-gait.css?v=4"><link rel="stylesheet" href="research-platform.css?v=4"><link rel="stylesheet" href="methodology.css?v=4"><script src="methodology.js" defer></script><link rel="stylesheet" href="reproducibility.css"></head>
+<link rel="stylesheet" href="safe-gait.css?v=4"><link rel="stylesheet" href="research-platform.css?v=4"><link rel="stylesheet" href="methodology.css?v=4"><script src="methodology.js" defer></script><link rel="stylesheet" href="reproducibility.css"><link rel="stylesheet" href="signal-lab.css?v=1"><script src="signal-lab.js?v=1" defer></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a><nav class="site-nav" aria-label="Main navigation">
 <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span>SAFE-GAIT</a><div class="nav-links"><a href="index.html" aria-current="page">Overview</a><a href="physical-ai.html">Physical AI</a><a href="evidence.html">Evidence</a><a href="index.html#methods">Methods</a></div><a class="source" href="https://github.com/MahsaKeikha/agentic_parkinson_research/tree/safe-gait-research/SAFE-GAIT">GitHub</a></nav>
 <main id="main">
 <header class="hero hero-index">
-<img class="hero-img" src="assets/hero.webp" alt="" fetchpriority="high" width="1440" height="960">
-<div class="hero-copy"><p class="eyebrow">Wearable sensing · Parkinson’s gait research</p><h1>SAFE-GAIT<em>Physical AI for human mobility</em></h1><p class="lead">Research on freezing-of-gait detection under distribution shift and runtime assurance for assistive robotics.</p>
-<div class="actions"><a class="action primary" href="physical-ai.html">Explore Physical AI</a><a class="action" href="evidence.html">Read the evidence</a></div></div>
+<img class="hero-img" src="assets/safe-gait-frontier.webp" alt="" fetchpriority="high" width="1700" height="723">
+<div class="hero-copy"><p class="eyebrow">Research platform · Parkinson’s gait</p><h1>SAFE-GAIT<em>The intelligence behind a step</em></h1><p class="lead">Explore how wearable signals become research decisions, and how assistive systems handle uncertainty before acting.</p>
+<div class="actions"><a class="action primary" href="#signal-lab">Enter the signal lab</a><a class="action" href="physical-ai.html">Explore Physical AI ↗</a></div></div>
 <span class="image-label">Concept visualization</span>
-</header><div class="project-rail"><div><small>Research program</small><b>SAFE-GAIT</b></div><div><small>Scientific focus</small><b>Freezing of gait</b></div><div><small>System design</small><b>Runtime assurance</b></div><div><small>Research stage</small><b>Exploratory</b></div></div><div class="section-links" aria-label="On this page"><a href="#methods">Methods</a><a href="#data">Datasets</a><a href="#figures">Dataset figures</a><a href="#resources">Publication</a></div>
-<section><p class="eyebrow">Research program</p><h2>From wearable sensing to supervisory control</h2><p><a href="evidence.html">View experiments, evidence artifacts and ongoing development</a></p><div class="gallery-links">
-<a href="physical-ai.html#architecture"><img src="assets/actuator.webp" alt="" loading="lazy" width="720" height="480"><div><strong>Physical AI architecture</strong><span>Sensing, supervisory control and robotic embodiment</span></div></a>
-<a href="physical-ai.html#supervisor-lab"><img src="assets/motion-lab.webp" alt="" loading="lazy" width="720" height="480"><div><strong>Supervisory control lab</strong><span>Explore cueing, abstention and separation constraints</span></div></a>
-</div></section><section aria-labelledby="status"><h2 id="status">Research status</h2><div class="status">The full-release evaluation is in progress. The manuscript is under development. No clinical efficacy, deployment safety or peer-reviewed publication is claimed.</div></section>
-<section><div class="eyebrow">RESEARCH EXTENSION</div><h2>SAFE-GAIT Physical AI</h2><p>Explore our proposed embodied intelligence and safety-aware assistive robotics program.</p><p><a href="physical-ai.html">Explore Physical AI and robotics research</a></p></section><section id="methods" class="methods-lab" aria-labelledby="methods-title">
+</header>
+<nav class="section-links signal-index" aria-label="On this page">
+  <a href="#signal-lab">Signal lab</a><a href="#methods">Methods</a><a href="#data">Datasets</a><a href="#figures">Figures</a><a href="#resources">Publication</a>
+</nav>
+<section id="signal-lab" class="signal-lab" aria-labelledby="signal-lab-title">
+  <header class="signal-head"><div><p class="eyebrow">Interactive synthetic replay</p><h2 id="signal-lab-title">Follow the signal to a decision.</h2></div>
+  <p>Compare clean input, distribution shift, and missing data. Scrub across eight synthetic windows to inspect what the quality gate does.</p></header>
+  <div class="signal-console">
+    <div class="signal-controls">
+      <div id="signal-presets" class="signal-presets" role="group" aria-label="Replay signal conditions">
+        <button type="button" data-signal="reference" aria-pressed="true">Reference</button>
+        <button type="button" data-signal="shift" aria-pressed="false">Shifted signal</button>
+        <button type="button" data-signal="dropout" aria-pressed="false">Sensor dropout</button>
+      </div>
+      <label for="signal-window">Replay window <output id="signal-window-number" for="signal-window">1 / 8</output></label>
+      <input id="signal-window" type="range" min="0" max="7" value="0">
+      <button id="signal-play" type="button">Play replay</button>
+    </div>
+    <div class="signal-stage">
+      <figure aria-label="Eight synthetic windows, with bars showing each illustrative score">
+        <figcaption>Synthetic window scores · higher bars indicate higher scores</figcaption>
+        <div id="signal-bars" class="signal-bars"></div>
+      </figure>
+      <div class="signal-decision" role="status" aria-atomic="true">
+        <p class="eyebrow">Current window</p>
+        <h3 id="signal-decision">Evaluating illustrative input</h3>
+        <p id="signal-explanation"></p>
+        <dl><div><dt>Illustrative score</dt><dd id="signal-score">—</dd></div><div><dt>Input quality</dt><dd id="signal-quality">—</dd></div></dl>
+      </div>
+    </div>
+    <div class="signal-lab-foot">
+      <details><summary>Inspect the demonstration rule</summary><p>The example uses a score threshold of 0.60 and a quality floor of 0.70. Missing or low-quality input abstains before any score is evaluated. These illustrative thresholds are independent of the research model and do not predict real events.</p></details>
+      <a href="#methods">Compare with the research methodology ↗</a>
+    </div>
+  </div>
+</section>
+<section class="signal-research">
+  <div class="signal-head"><div><p class="eyebrow">Research program</p><h2>From wearable sensing to robotic supervision.</h2></div><p id="status">Exploratory research. Full-release evaluation and the manuscript are in progress. Clinical efficacy and deployment safety have not been established.</p></div>
+  <div class="gallery-links">
+    <a href="physical-ai.html#architecture"><img src="assets/actuator.webp" alt="" loading="lazy" width="720" height="480"><div><strong>Physical AI architecture ↗</strong><span>Sensing, supervisory control, and robotic embodiment</span></div></a>
+    <a href="physical-ai.html#supervisor-lab"><img src="assets/motion-lab.webp" alt="" loading="lazy" width="720" height="480"><div><strong>Supervisory control lab ↗</strong><span>Explore cueing, abstention, and separation constraints</span></div></a>
+  </div>
+  <p><a href="evidence.html">Explore experiments and evidence artifacts ↗</a></p>
+</section>
+<section id="methods" class="methods-lab" aria-labelledby="methods-title">
   <div class="methods-intro"><div><p class="eyebrow">Experimental protocol</p><h2 id="methods-title">Research methodology</h2></div><p>Fit the policy on Daphnet. Freeze it before transfer. Audit decisions on FoG-STAR v3 at the level of events.</p></div>
   <div class="methods-pipeline">
     <div class="method-stages" aria-label="Experimental stages">
