@@ -38,7 +38,7 @@
       chart.fillStyle = '#b576272f';
       chart.fillRect(x(2), 12, x(4) - x(2), 198);
     }
-    chart.font = '11px ui-monospace, monospace';
+    chart.font = '11px ' + getComputedStyle(canvas).fontFamily;
     chart.lineWidth = 1;
     for (const state of states) {
       chart.fillStyle = colors[state];

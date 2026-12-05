@@ -26,11 +26,11 @@
   border-right: 1px solid var(--line);
   border-bottom: 2px solid transparent;
   color: var(--muted);
-  font: .78rem ui-monospace,monospace;
+  font: .78rem var(--font-site);
   cursor: pointer;
 }
 .method-stages button:last-child { border-right: 0; }
-.method-stages button strong { color: var(--ink); font: 650 clamp(.87rem,1.6vw,1.12rem) system-ui,sans-serif; }
+.method-stages button strong { color: var(--ink); font: 650 clamp(.87rem,1.6vw,1.12rem) var(--font-site); }
 .method-stages button:hover, .method-stages button[aria-selected=true] { background: #17273b; color: #bfdaff; }
 .method-stages button[aria-selected=true] { border-bottom-color: #a4c9ff; }
 .method-stages button:focus-visible { outline-offset: -3px; }
@@ -47,7 +47,7 @@
 .method-panel img { display: block; width: 100%; height: 100%; max-height: 340px; object-fit: cover; }
 .method-schematic { padding: clamp(15px,3vw,36px); margin: 0; display: grid; align-content: center; gap: 8px; }
 .method-schematic > div, .method-metrics > div { border: 1px solid var(--line); padding: 8px 12px; background: #0a111c; }
-.method-schematic dt, .method-metrics dt { color: var(--muted); font: .82rem ui-monospace,monospace; }
+.method-schematic dt, .method-metrics dt { color: var(--muted); font: .82rem var(--font-site); }
 .method-schematic dd, .method-metrics dd { margin: 0; }
 .method-demo { margin-top: 16px; padding: clamp(14px,3vw,34px); }
 .method-demo-head { margin-bottom: 10px; }
@@ -61,13 +61,13 @@
 .track-body span {
   position: absolute; top: 0; bottom: 0; left: var(--start); width: var(--length);
   display: grid; place-items: center; border-radius: 3px; background: #375981;
-  color: white; font: .74rem ui-monospace,monospace;
+  color: white; font: .74rem var(--font-site);
 }
 .track-body span[data-match=matched] { background: #235850; }
 .track-body span[data-alert]:not([data-match=matched]) { background: #743f39; }
 .method-axis { display: flex; justify-content: space-between; padding-left: 98px; color: var(--muted); font-size: .73rem; }
 .method-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 0; }
-.method-metrics dd { font: 600 1.65rem ui-monospace,monospace; color: var(--accent); margin-top: 5px; }
+.method-metrics dd { font: 600 1.65rem var(--font-site); color: var(--accent); margin-top: 5px; }
 @media(max-width: 650px) {
   .method-stages { grid-template-columns: 1fr 1fr; }
   .method-panel { grid-template-columns: 1fr; }

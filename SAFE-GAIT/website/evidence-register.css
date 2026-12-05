@@ -25,7 +25,7 @@
 }
 .experiment-status dt, .experiment-metrics dt {
   color: var(--muted);
-  font: .8rem/1.4 ui-monospace, monospace;
+  font: .8rem/1.4 var(--font-site);
 }
 .experiment-status dd, .experiment-metrics dd {
   margin: .18rem 0 0;
@@ -34,7 +34,7 @@
 }
 .experiment-status > div:nth-child(2) dd { color: #f3c78e; }
 .experiment-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); max-width: 660px; }
-.experiment-metrics dd { color: var(--accent); font: 650 clamp(1rem, 2vw, 1.6rem) ui-monospace, monospace; }
+.experiment-metrics dd { color: var(--accent); font: 650 clamp(1rem, 2vw, 1.6rem) var(--font-site); }
 .experiment-figure { position: relative; min-height: 290px; margin: 0; display: grid; align-items: end; }
 .experiment-figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .experiment-figure figcaption { position: relative; margin: 0; padding: 1.4rem .9rem .65rem; color: #e6effb; background: linear-gradient(transparent,#080c13ec); }
