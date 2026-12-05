@@ -11,7 +11,7 @@
 <meta property="og:description" content="A reproducible research project investigating when distribution-shift warnings fail in wearable gait monitoring.">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ResearchProject","name":"SAFE-GAIT","description":"Exploratory research on distribution shift and wearable freezing-of-gait detection in Parkinson's disease.","keywords":["Parkinson's disease","freezing of gait","wearable sensors","trustworthy AI","distribution shift","cross-dataset validation"],"url":"https://github.com/MahsaKeikha/agentic_parkinson_research/tree/safe-gait-research/SAFE-GAIT"}</script>
-<link rel="stylesheet" href="safe-gait.css?v=4"><link rel="stylesheet" href="research-platform.css?v=4"><link rel="stylesheet" href="methodology.css?v=4"><script src="methodology.js" defer></script><link rel="stylesheet" href="reproducibility.css"><link rel="stylesheet" href="signal-lab.css?v=1"><script src="signal-lab.js?v=1" defer></script><link rel="stylesheet" href="atlas-research.css?v=1"><script src="research-inspectors.js?v=1" defer></script></head>
+<link rel="stylesheet" href="safe-gait.css?v=4"><link rel="stylesheet" href="research-platform.css?v=4"><link rel="stylesheet" href="methodology.css?v=4"><script src="methodology.js" defer></script><link rel="stylesheet" href="reproducibility.css"><link rel="stylesheet" href="signal-lab.css?v=1"><script src="signal-lab.js?v=1" defer></script><link rel="stylesheet" href="atlas-research.css?v=2"><script src="research-inspectors.js?v=1" defer></script></head>
 <body class="atlas-research">
 <a class="skip" href="#main">Skip to content</a><nav class="site-nav" aria-label="Main navigation">
 <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span>SAFE-GAIT</a><div class="nav-links"><a href="index.html" aria-current="page">Overview</a><a href="physical-ai.html">Physical AI</a><a href="evidence.html">Evidence</a><a href="index.html#methods">Methods</a></div><a class="source" href="https://github.com/MahsaKeikha/agentic_parkinson_research/tree/safe-gait-research/SAFE-GAIT">GitHub</a></nav>
@@ -59,9 +59,9 @@
 </section>
 <section class="signal-research">
   <div class="signal-head"><div><p class="eyebrow">Research program</p><h2>From wearable sensing to robotic supervision.</h2></div><p id="status">Exploratory research. Full-release evaluation and the manuscript are in progress. Clinical efficacy and deployment safety have not been established.</p></div>
-  <div class="gallery-links">
-    <a href="physical-ai.html#architecture"><img src="assets/actuator.webp" alt="" loading="lazy" width="720" height="480"><div><strong>Physical AI architecture ↗</strong><span>Sensing, supervisory control, and robotic embodiment</span></div></a>
-    <a href="physical-ai.html#supervisor-lab"><img src="assets/motion-lab.webp" alt="" loading="lazy" width="720" height="480"><div><strong>Supervisory control lab ↗</strong><span>Explore cueing, abstention, and separation constraints</span></div></a>
+  <div class="research-deck" data-research-deck>
+<article data-deck-panel data-label="System architecture" id="program-architecture"><img src="assets/actuator.webp" alt="Concept assistive robotics actuator" loading="lazy" decoding="async"><div><h3>Inspect the physical architecture</h3><p>Trace the handoff from wearable sensing to the independent supervisor and planned robotic embodiment.</p><a href="physical-ai.html#architecture">Inspect the architecture ↗</a></div></article>
+<article data-deck-panel data-label="Supervisor replay" id="program-supervisor"><img src="assets/motion-lab.webp" alt="Concept instrumented mobility laboratory" loading="lazy" decoding="async"><div><h3>Replay a supervisor decision</h3><p>Select a recorded synthetic time point and see how the supervisor handles faults and consent.</p><a href="physical-ai.html#scenario-replay">Open recorded replay ↗</a></div></article>
   </div>
   <p><a href="evidence.html">Explore experiments and evidence artifacts ↗</a></p>
 </section>
@@ -143,10 +143,11 @@
       </details>
     </div>
   </div>
-  <aside class="publication-review" aria-labelledby="publication-review-title">
-    <h3 id="publication-review-title">Manuscript and citation</h3>
+  <details class="publication-review">
+    <summary>Manuscript and citation status</summary>
     <p>Manuscript download and formal citation metadata will be added after scientific and publication-policy review.</p>
-  </aside>
+    <a href="evidence.html#evidence-manuscript">Inspect publication and audit milestones ↗</a>
+  </details>
 </section>
 </main><footer><p><strong>Mahsa Keikha, Ph.D.</strong><br>Research inquiries and collaboration: <a href="mailto:mahsa@connectioncare.net">mahsa@connectioncare.net</a></p>SAFE-GAIT is a research prototype, not a medical device or clinical decision-support service.</footer>
 </body></html>
