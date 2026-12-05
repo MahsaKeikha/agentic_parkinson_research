@@ -37,7 +37,13 @@
       });
     });
     deck.prepend(tabs);
-    select(Math.max(0, panels.findIndex(panel => '#' + panel.id === location.hash)));
+    function revealLinkedPanel() {
+      const linked = panels.findIndex(panel => '#' + panel.id === location.hash);
+      if (linked >= 0) select(linked);
+    }
+    select(0);
+    revealLinkedPanel();
+    window.addEventListener('hashchange', revealLinkedPanel);
   });
 
   const scenario = document.getElementById('replay-scenario');
@@ -47,7 +53,7 @@
       scenario.value = control.dataset.replayCase;
       scenario.dispatchEvent(new Event('change'));
       const slider = document.getElementById('replay-sample');
-      slider.value = 20;
+      slider.value = control.dataset.replayCase === 'nominal' ? 0 : 20;
       slider.dispatchEvent(new Event('input'));
       if (control.tagName === 'BUTTON') slider.focus({preventScroll: true});
     }));

@@ -1,16 +1,52 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Physical AI for Parkinson's Disease | SAFE-GAIT Robotics Research | Mahsa Keikha</title><meta name="description" content="Simulation-first embodied intelligence, runtime assurance and assistive robotics research for Parkinson's disease."><link rel="canonical" href="https://mahsakeikha.github.io/agentic_parkinson_research/physical-ai.html"><meta name="author" content="Mahsa Keikha"><meta property="og:title" content="Physical AI for Parkinson's Disease | SAFE-GAIT"><meta property="og:url" content="https://mahsakeikha.github.io/agentic_parkinson_research/physical-ai.html"><meta property="og:description" content="Safety-aware embodied AI, assistive robotics and gait monitoring research for Parkinson's disease."><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Physical AI for Parkinson's Disease","url":"https://mahsakeikha.github.io/agentic_parkinson_research/physical-ai.html","description":"Research program on safety-aware embodied intelligence and assistive robotics for Parkinson's disease.","author":{"@type":"Person","name":"Mahsa Keikha"},"about":[{"@type":"Thing","name":"Physical AI"},{"@type":"Thing","name":"Parkinson's disease"},{"@type":"Thing","name":"Assistive robotics"}],"isPartOf":{"@type":"WebSite","name":"SAFE-GAIT","url":"https://mahsakeikha.github.io/agentic_parkinson_research/"}}</script><link rel="stylesheet" href="safe-gait.css?v=4"><link rel="stylesheet" href="research-platform.css?v=4"><link rel="stylesheet" href="atlas-research.css?v=2"><script src="research-inspectors.js?v=1" defer></script><link rel="stylesheet" href="physical-exhibit.css?v=matrix"><script src="physical-exhibit.js?v=matrix" defer></script></head><body class="atlas-research physical-exhibit"><a class="skip" href="#main">Skip to content</a><nav class="site-nav" aria-label="Main navigation">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Physical AI for Parkinson's Disease | SAFE-GAIT Robotics Research | Mahsa Keikha</title><meta name="description" content="Simulation-first embodied intelligence, runtime assurance and assistive robotics research for Parkinson's disease."><link rel="canonical" href="https://mahsakeikha.github.io/agentic_parkinson_research/physical-ai.html"><meta name="author" content="Mahsa Keikha"><meta property="og:title" content="Physical AI for Parkinson's Disease | SAFE-GAIT"><meta property="og:url" content="https://mahsakeikha.github.io/agentic_parkinson_research/physical-ai.html"><meta property="og:description" content="Safety-aware embodied AI, assistive robotics and gait monitoring research for Parkinson's disease."><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Physical AI for Parkinson's Disease","url":"https://mahsakeikha.github.io/agentic_parkinson_research/physical-ai.html","description":"Research program on safety-aware embodied intelligence and assistive robotics for Parkinson's disease.","author":{"@type":"Person","name":"Mahsa Keikha"},"about":[{"@type":"Thing","name":"Physical AI"},{"@type":"Thing","name":"Parkinson's disease"},{"@type":"Thing","name":"Assistive robotics"}],"isPartOf":{"@type":"WebSite","name":"SAFE-GAIT","url":"https://mahsakeikha.github.io/agentic_parkinson_research/"}}</script><link rel="stylesheet" href="safe-gait.css?v=4"><link rel="stylesheet" href="research-platform.css?v=4"><link rel="stylesheet" href="atlas-research.css?v=2"><script src="research-inspectors.js?v=signal-path" defer></script><link rel="stylesheet" href="physical-exhibit.css?v=signal-path"><script src="physical-exhibit.js?v=matrix" defer></script></head><body class="atlas-research physical-exhibit"><a class="skip" href="#main">Skip to content</a><nav class="site-nav" aria-label="Main navigation">
 <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span>SAFE-GAIT</a><div class="nav-links"><a href="index.html">Overview</a><a href="physical-ai.html" aria-current="page">Physical AI</a><a href="evidence.html">Evidence</a><a href="index.html#methods">Methods</a></div><a class="source" href="https://github.com/MahsaKeikha/agentic_parkinson_research/tree/safe-gait-research/SAFE-GAIT">GitHub</a></nav><main id="main" class="physical-platform"><header class="hero hero-physical-ai">
 <img class="hero-img" src="assets/mobility-exhibit.webp" alt="" fetchpriority="high" width="1800" height="750">
 <div class="hero-copy"><p class="eyebrow">Assistive robotics research / SAFE-GAIT</p><h1>Physical AI</h1><p class="research-hero-subtitle">for human mobility</p><p class="lead">A simulation-first architecture for gait perception, selective cueing, and independent runtime assurance in Parkinson’s research.</p>
 <div class="actions"><a class="action primary" href="#scenario-replay">Inspect the supervisor replay</a><a class="action" href="#architecture">System architecture</a></div></div>
 <span class="image-label">Concept illustration · Proposed research setting</span>
 </header><nav class="section-links exhibit-nav" aria-label="On this page"><a href="#architecture">Architecture</a><a href="#scenario-replay">Scenario replay</a><a href="#supervisor-lab">Control lab</a><a href="#runtime-assurance">Runtime assurance</a><a href="#validation">Validation</a><a href="#research-gallery">Literature</a></nav><section id="architecture" aria-labelledby="architecture-title">
-  <header class="research-deck-heading"><div><p class="eyebrow">Proposed system design</p><h2 id="architecture-title">Follow a signal through the proposed system.</h2></div><p>Inspect where perception ends, where authority is checked, and what a simulation can record.</p></header>
-  <div class="research-deck" data-research-deck>
-    <article data-deck-panel data-label="Sense" id="architecture-sense"><img src="assets/imu.webp" alt="Concept image of wearable inertial sensing" loading="lazy"><div><p class="eyebrow">Observation layer</p><h3>Wearable and optional depth sensing</h3><p>Assemble timestamped observations while keeping unavailable inputs explicit. A stale frame becomes a protective fault in the supervisor replay.</p><a href="#scenario-replay" data-replay-case="stale">Inspect stale-frame replay ↗</a></div></article>
-    <article data-deck-panel data-label="Estimate" id="architecture-estimate"><img src="assets/motion-lab.webp" alt="Concept motion analysis laboratory" loading="lazy"><div><p class="eyebrow">Inference layer</p><h3>Estimate state and uncertainty</h3><p>The source-trained estimator can flag a candidate. The engineering decision still depends on uncertainty, observation freshness, and the cue policy.</p><a href="#scenario-replay" data-replay-case="uncertain">Inspect uncertainty replay ↗</a></div></article>
-    <article data-deck-panel data-label="Authorize" id="architecture-authorize"><img src="assets/control-board.webp" alt="Concept supervisory control board" loading="lazy"><div><p class="eyebrow">Independent supervisor</p><h3>Check consent and protective constraints</h3><p>The independent supervisor can withhold a cue or latch a stop. A missing permission stays separate from the perception estimate.</p><a href="#scenario-replay" data-replay-case="withdraw_consent">Inspect consent withdrawal ↗</a></div></article>
-    <article data-deck-panel data-label="Record" id="architecture-record"><img src="assets/robotics.webp" alt="Concept assistive robotics platform" loading="lazy"><div><p class="eyebrow">Trace and embodiment</p><h3>Record the state and reason</h3><p>The replay shows the software supervisor's state and explanation. The proposed robotics platform remains a research extension.</p><a href="evidence.html#experiments">Inspect provenance and review status ↗</a></div></article>
+  <header class="signal-heading">
+    <p class="eyebrow">PROPOSED SYSTEM DESIGN</p>
+    <h2 id="architecture-title">From gait signal to auditable decision</h2>
+    <p>Select a stage to inspect its inputs, outputs, and the behavior captured in the replay.</p>
+  </header>
+  <div class="research-deck signal-path" data-research-deck>
+    <article data-deck-panel data-label="Sense" id="architecture-sense">
+      <figure class="signal-art"><img src="assets/imu.webp" alt="Wearable inertial sensor in a concept gait lab" width="640" height="360" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+      <div class="signal-readout">
+        <h3>Timestamp the measurement</h3>
+        <dl><div><dt>Input</dt><dd>Wearable IMU and optional depth frame</dd></div><div><dt>Output</dt><dd>Timestamped observation and freshness</dd></div></dl>
+        <p>A stale frame can trigger a protective stop.</p>
+        <a href="#scenario-replay" data-replay-case="stale">Inspect stale-frame replay ↗</a>
+      </div>
+    </article>
+    <article data-deck-panel data-label="Estimate" id="architecture-estimate">
+      <figure class="signal-art"><img src="assets/motion-lab.webp" alt="Concept motion analysis laboratory" width="640" height="360" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+      <div class="signal-readout">
+        <h3>Represent uncertainty</h3>
+        <dl><div><dt>Input</dt><dd>Recent observation window</dd></div><div><dt>Output</dt><dd>Freezing-of-gait estimate and uncertainty</dd></div></dl>
+        <p>High uncertainty suppresses cueing in the supervisor replay.</p>
+        <a href="#scenario-replay" data-replay-case="uncertain">Inspect uncertainty replay ↗</a>
+      </div>
+    </article>
+    <article data-deck-panel data-label="Authorize" id="architecture-authorize">
+      <figure class="signal-art"><img src="assets/control-board.webp" alt="Concept supervisory control board" width="640" height="360" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+      <div class="signal-readout">
+        <h3>Evaluate the cue request</h3>
+        <dl><div><dt>Input</dt><dd>Candidate estimate, consent, and protective constraints</dd></div><div><dt>Output</dt><dd>Supervisor state and reason</dd></div></dl>
+        <p>Consent withdrawal blocks a cue request. A protective fault can latch a stop.</p>
+        <a href="#scenario-replay" data-replay-case="withdraw_consent">Inspect consent withdrawal ↗</a>
+      </div>
+    </article>
+    <article data-deck-panel data-label="Record" id="architecture-record">
+      <figure class="signal-art"><img src="assets/robotics.webp" alt="Concept assistive robotics platform" width="640" height="360" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+      <div class="signal-readout">
+        <h3>Preserve the decision trail</h3>
+        <dl><div><dt>Input</dt><dd>Timestamped supervisor state and reason</dd></div><div><dt>Output</dt><dd>Inspectable software trace</dd></div></dl>
+        <p>The public simulation records decisions. Embodiment remains proposed.</p>
+        <a href="#scenario-replay" data-replay-case="nominal">Inspect the recorded trace ↗</a>
+      </div>
+    </article>
   </div>
 </section>
 <section id="scenario-replay" aria-labelledby="replay-title">
