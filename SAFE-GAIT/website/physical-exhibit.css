@@ -79,3 +79,39 @@
   .exhibit-scenario { grid-template-columns: 1fr; }
   .physical-exhibit .hero-physical-ai .hero-img { object-position: 65% center; }
 }
+
+.outcome-matrix {
+  --stop: #d88b76;
+  --abstain: #edc277;
+  --observe: #779ce6;
+  --cue: #8de8ef;
+  max-width: 920px;
+  margin: 20px auto 0;
+  padding: clamp(12px, 2vw, 23px);
+  border: 1px solid var(--exhibit-border);
+  border-radius: 9px;
+  background: radial-gradient(ellipse at top right, #152940, var(--exhibit-bg) 66%);
+}
+.outcome-matrix[hidden] { display: none; }
+.matrix-header { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.matrix-header :is(p,h3) { margin: 0; }
+.matrix-body { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 12px; }
+.matrix-cells { display: grid; grid-template-columns: repeat(16,minmax(0,1fr)); gap: 4px; }
+.matrix-cells span { height: 14px; border-radius: 2px; background: var(--state); }
+.matrix-cells .matrix-dim { opacity: .19; }
+.matrix-cells .matrix-selected { outline: 2px solid white; outline-offset: 1px; }
+.outcome-matrix :is([data-state="STOP"],[data-outcome="STOP"]) { --state: var(--stop); }
+.outcome-matrix :is([data-state="ABSTAIN"],[data-outcome="ABSTAIN"]) { --state: var(--abstain); }
+.outcome-matrix :is([data-state="OBSERVE"],[data-outcome="OBSERVE"]) { --state: var(--observe); }
+.outcome-matrix :is([data-state="OFFER_CUE"],[data-outcome="OFFER_CUE"]) { --state: var(--cue); }
+.matrix-filters { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; margin-top: 9px; }
+.outcome-matrix :is(button,select) { background: #0a1623; color: #e5eff7; border: 1px solid var(--exhibit-border); border-radius: 5px; font: inherit; font-size: .82rem; min-height: 38px; padding: 5px 8px; }
+.outcome-matrix button { cursor: pointer; }
+.outcome-matrix button:is(:hover,[aria-pressed="true"]) { border-color: var(--state,var(--exhibit-signal)); background: #173046; }
+.matrix-filters strong { display: block; color: var(--state); font-family: ui-monospace, monospace; }
+.matrix-inspector { display: grid; align-content: start; gap: 6px; padding: 10px; border: 1px solid var(--exhibit-border); border-radius: 6px; font-size: .86rem; }
+.matrix-note { margin: 10px 0 0; font-size: .82rem; }
+#decision { scroll-margin-top: 105px; }
+@media (max-width: 630px) {
+  .matrix-body { grid-template-columns: 1fr; }
+}

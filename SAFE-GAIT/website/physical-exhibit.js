@@ -32,22 +32,77 @@
     OBSERVE: 'Consent or the minimum candidate score is missing.',
     OFFER_CUE: 'The synthetic inputs meet the example cue-request conditions.'
   };
-  function updateReason() {
-    const output = byId('decision');
-    output.dataset.state = output.textContent;
-    byId('exhibit-control-reason').textContent = reasons[output.textContent];
+  function decide([age, probability, uncertainty, separation, fault, consent]) {
+    if (![age, probability, uncertainty, separation].every(Number.isFinite) ||
+        fault || age < 0 || age > .2 || separation < 1 ||
+        probability < 0 || probability > 1 || uncertainty < 0 || uncertainty > 1) return 'STOP';
+    if (uncertainty > .2) return 'ABSTAIN';
+    return consent && probability >= .8 ? 'OFFER_CUE' : 'OBSERVE';
   }
-  presets.addEventListener('click', event => {
-    const button = event.target.closest('[data-control-example]');
-    if (!button) return;
-    const values = examples[button.dataset.controlExample];
+
+  function updateLab() {
+    const state = decide(inputs.map(input => input.type === 'checkbox' ? input.checked : input.valueAsNumber));
+    const output = byId('decision');
+    output.textContent = state;
+    output.dataset.state = state;
+    byId('exhibit-control-reason').textContent = reasons[state];
+  }
+
+  function loadLab(values) {
     inputs.forEach((input, i) => {
       if (input.type === 'checkbox') input.checked = values[i];
       else input.value = values[i];
     });
-    inputs[0].dispatchEvent(new Event('input', {bubbles: true}));
+    updateLab();
+  }
+
+  presets.addEventListener('click', event => {
+    const button = event.target.closest('[data-control-example]');
+    if (button) loadLab(examples[button.dataset.controlExample]);
   });
-  form.addEventListener('input', updateReason);
-  updateReason();
+  form.addEventListener('input', updateLab);
+  updateLab();
   presets.hidden = false;
+
+  // Match the six-factor enumeration in physical-ai/supervisor.py.
+  const levels = [[0, .3], [.1, .9], [.1, .5], [.5, 2], [false, true], [false, true]];
+  const cases = levels.reduce((rows, pair) => rows.flatMap(row => pair.map(value => [...row, value])), [[]])
+    .map((values, i) => ({ id: i + 1, values, outcome: decide(values) }));
+  const select = byId('matrix-case');
+  const matrix = byId('outcome-matrix');
+  const cells = cases.map(test => {
+    const cell = document.createElement('span');
+    cell.dataset.state = test.outcome;
+    byId('matrix-cells').append(cell);
+    return cell;
+  });
+  const filters = [...matrix.querySelectorAll('[data-outcome]')];
+
+  function inspect() {
+    const test = cases[Number(select.value) - 1];
+    const [age, probability, uncertainty, separation, fault, consent] = test.values;
+    byId('matrix-inputs').textContent =
+      `Age ${age} s · Probability ${probability} · Uncertainty ${uncertainty} · Separation ${separation} m · Fault ${fault ? 'on' : 'off'} · Consent ${consent ? 'yes' : 'no'}`;
+    cells.forEach((cell, i) => cell.classList.toggle('matrix-selected', cases[i] === test));
+  }
+
+  function filter(button) {
+    const target = button.dataset.outcome;
+    const matches = test => target === 'all' || target === test.outcome;
+    filters.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+    cells.forEach((cell, i) => cell.classList.toggle('matrix-dim', !matches(cases[i])));
+    select.replaceChildren(...cases.filter(matches).map(test =>
+      new Option(`Case ${String(test.id).padStart(2, '0')} · ${test.outcome.replace('_', ' ')}`, test.id)));
+    inspect();
+  }
+
+  filters.forEach(button => button.addEventListener('click', () => filter(button)));
+  select.addEventListener('change', inspect);
+  byId('matrix-load').addEventListener('click', () => {
+    loadLab(cases[Number(select.value) - 1].values);
+    byId('decision').focus();
+  });
+  byId('decision').tabIndex = -1;
+  filter(filters[0]);
+  matrix.hidden = false;
 })();
