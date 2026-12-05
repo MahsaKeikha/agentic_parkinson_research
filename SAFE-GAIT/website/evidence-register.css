@@ -1,0 +1,62 @@
+.experiment-register h2 { margin-bottom: 1.25rem; }
+.experiment-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #111925;
+}
+.experiment-description { padding: clamp(18px, 3vw, 40px); align-self: center; }
+.experiment-description h3 { font-size: clamp(1.35rem, 2.15vw, 2rem); font-weight: 600; max-width: 28ch; }
+.experiment-description > p:not(.eyebrow) { max-width: 45ch; }
+.experiment-description .action { margin-top: .3rem; }
+.experiment-status, .experiment-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: .6rem;
+  margin: 1.15rem 0;
+}
+.experiment-status > div, .experiment-metrics > div {
+  padding: .65rem .85rem;
+  border: 1px solid var(--line);
+  background: #0d141e;
+  border-radius: 4px;
+}
+.experiment-status dt, .experiment-metrics dt {
+  color: var(--muted);
+  font: .8rem/1.4 ui-monospace, monospace;
+}
+.experiment-status dd, .experiment-metrics dd {
+  margin: .18rem 0 0;
+  color: #a7dfce;
+  font-weight: 650;
+}
+.experiment-status > div:nth-child(2) dd { color: #f3c78e; }
+.experiment-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); max-width: 660px; }
+.experiment-metrics dd { color: var(--accent); font: 650 clamp(1rem, 2vw, 1.6rem) ui-monospace, monospace; }
+.experiment-figure { position: relative; min-height: 290px; margin: 0; display: grid; align-items: end; }
+.experiment-figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.experiment-figure figcaption { position: relative; margin: 0; padding: 1.4rem .9rem .65rem; color: #e6effb; background: linear-gradient(transparent,#080c13ec); }
+.experiment-records {
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0d141e;
+}
+.experiment-record + .experiment-record { border-top: 1px solid var(--line); }
+.experiment-record summary { cursor: pointer; padding: .85rem 1.2rem; color: var(--ink); }
+.experiment-record summary:hover, .experiment-record[open] summary { color: var(--accent); background: #131f30; }
+.experiment-record:first-child summary { border-radius: 8px 8px 0 0; }
+.experiment-record:last-child:not([open]) summary { border-radius: 0 0 8px 8px; }
+.experiment-record summary:focus-visible { outline-offset: -3px; }
+.record-content { padding: 1rem 1.2rem; }
+.record-content p { color: var(--muted); }
+.record-links { display: flex; flex-wrap: wrap; gap: .65rem 1.4rem; list-style: none; padding: 0; margin: 0; }
+.record-links li { display: grid; }
+@media(max-width: 700px) {
+  .experiment-feature { grid-template-columns: 1fr; }
+  .experiment-figure { min-height: 200px; }
+  .experiment-metrics > div { padding-inline: .42rem; }
+  .record-content { padding-inline: .85rem; }
+}
