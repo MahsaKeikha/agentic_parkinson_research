@@ -78,3 +78,41 @@
   .method-metrics > div { padding-inline: 6px; }
   .track-body span { font-size: .62rem; }
 }
+
+.compact-overview .methods-intro { margin-bottom: 10px; }
+.compact-overview .method-panel { min-height: 0; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); }
+.compact-overview .method-copy, .compact-overview .method-schematic { padding: 12px 16px; }
+.compact-overview .method-copy p { margin-block: 4px 8px; }
+.compact-overview .method-panel img { max-height: 165px; }
+.compact-overview .method-stages button { padding: 8px 10px; }
+.compact-overview .method-demo { max-width: 860px; padding: 12px; margin: 12px auto 0; scroll-margin-top: 95px; }
+.compact-overview .method-demo-head { margin-bottom: 5px; gap: 6px 12px; }
+.compact-overview .method-demo-head p, .compact-overview .method-demo > p { margin-block: 2px 6px; }
+.compact-overview .method-timeline { margin: 8px 0; padding-block: 7px 4px; }
+.compact-overview .track-body { height: 22px; }
+.compact-overview .method-track { margin-bottom: 4px; }
+.compact-overview .method-metrics > div { padding: 5px 7px; }
+.compact-overview .method-metrics dd { font-size: 1.15rem; margin-top: 0; }
+.compact-overview #method-pairs { margin: 8px 0 0; color: var(--accent); font-size: .85rem; }
+.compact-overview .dataset-portrait { max-width: 860px; margin: 8px auto 0; }
+.compact-overview .dataset-portrait article[data-deck-panel] { gap: 0; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
+.compact-overview .dataset-portrait article[data-deck-panel][hidden] { display: none; }
+.dataset-readings { background: #0a1728; align-self: stretch; }
+.dataset-readings dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; margin: 0; }
+.dataset-readings dl div { border-left: 2px solid var(--accent); padding-left: 8px; }
+.dataset-readings dt { font-size: .76rem; color: var(--muted); }
+.dataset-readings dd { margin: 2px 0 0; font: 650 1.45rem/1.2 ui-monospace,monospace; color: var(--accent); }
+.dataset-readings dd span { font-size: .85rem; }
+.dataset-dots { display: grid; grid-template-columns: repeat(11,6px); gap: 5px; margin-top: 9px; }
+.dataset-dots i { width: 6px; height: 6px; border-radius: 50%; background: #7cdbd2; }
+.compact-overview .dataset-portrait p { margin: 4px 0 8px; }
+.compact-overview .dataset-portrait :is(h3,a) { margin-block: 3px; }
+.compact-overview #data .research-deck article[data-deck-panel] > img { max-height: 160px; }
+.compact-overview .research-record-image { min-height: 150px; }
+@media (max-width: 650px) {
+  .compact-overview .method-panel, .compact-overview .dataset-portrait article[data-deck-panel] { grid-template-columns: minmax(0,1fr); }
+  .compact-overview .method-panel img { max-height: 130px; }
+}
+.compact-overview #data .research-deck { padding: 8px; }
+.compact-overview #data .research-deck article[data-deck-panel] > div { padding: 8px 12px; }
+.compact-overview #data .research-deck article[data-deck-panel] p { margin-block: 4px 7px; }

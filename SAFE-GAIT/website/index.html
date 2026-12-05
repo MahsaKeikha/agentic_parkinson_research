@@ -11,9 +11,9 @@
 <meta property="og:description" content="A reproducible research project investigating when distribution-shift warnings fail in wearable gait monitoring.">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ResearchProject","name":"SAFE-GAIT","description":"Exploratory research on distribution shift and wearable freezing-of-gait detection in Parkinson's disease.","keywords":["Parkinson's disease","freezing of gait","wearable sensors","trustworthy AI","distribution shift","cross-dataset validation"],"url":"https://github.com/MahsaKeikha/agentic_parkinson_research/tree/safe-gait-research/SAFE-GAIT"}</script>
-<link rel="stylesheet" href="safe-gait.css?v=4"><link rel="stylesheet" href="research-platform.css?v=4"><link rel="stylesheet" href="methodology.css?v=4"><script src="methodology.js" defer></script><link rel="stylesheet" href="reproducibility.css"><link rel="stylesheet" href="signal-lab.css?v=1"><script src="signal-lab.js?v=1" defer></script><link rel="stylesheet" href="atlas-research.css?v=2"><script src="research-inspectors.js?v=1" defer></script><link rel="stylesheet" href="research-workspace.css"><script src="research-workspace.js" defer></script>
+<link rel="stylesheet" href="safe-gait.css?v=4"><link rel="stylesheet" href="research-platform.css?v=4"><link rel="stylesheet" href="methodology.css?v=compact-audit"><script src="methodology.js?v=compact-audit" defer></script><link rel="stylesheet" href="reproducibility.css"><link rel="stylesheet" href="signal-lab.css?v=1"><script src="signal-lab.js?v=1" defer></script><link rel="stylesheet" href="atlas-research.css?v=2"><script src="research-inspectors.js?v=1" defer></script><link rel="stylesheet" href="research-workspace.css"><script src="research-workspace.js" defer></script>
 </head>
-<body class="atlas-research research-workspace">
+<body class="atlas-research research-workspace compact-overview">
 <a class="skip" href="#main">Skip to content</a><nav class="site-nav" aria-label="Main navigation">
 <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span>SAFE-GAIT</a><div class="nav-links"><a href="index.html" aria-current="page">Overview</a><a href="physical-ai.html">Physical AI</a><a href="evidence.html">Evidence</a><a href="index.html#methods">Methods</a></div><a class="source" href="https://github.com/MahsaKeikha/agentic_parkinson_research/tree/safe-gait-research/SAFE-GAIT">GitHub</a></nav>
 <main id="main">
@@ -106,15 +106,15 @@
       <dl class="method-schematic"><div><dt>Event recall</dt><dd>Matched events / reference events</dd></div><div><dt>False-alert rate</dt><dd>Unmatched alerts / annotated hours</dd></div><div><dt>Abstention</dt><dd>Abstained windows / evaluated windows</dd></div></dl>
     </article>
   </div>
-  <div class="method-demo">
+  <div class="method-demo" id="event-audit">
     <div class="method-demo-head"><div><p class="eyebrow">Synthetic example</p><h3>How matching tolerance changes the audit</h3></div><label for="method-tolerance">Overlap tolerance <select id="method-tolerance"><option value="0">0.0 s</option><option value="0.5">0.5 s</option><option value="1">1.0 s</option></select></label></div>
-    <p>Adjust the tolerance to see when near-boundary alerts qualify for a one-to-one match. The intervals are illustrative.</p>
+    <p>Change the overlap tolerance to see which synthetic alerts acquire a one-to-one match.</p>
     <figure class="method-timeline" aria-label="Synthetic alert and reference event intervals">
       <div class="method-track"><b>Reference</b><div class="track-body"><span style="--start:14%;--length:14%">R1</span><span style="--start:45%;--length:11%">R2</span><span style="--start:76%;--length:10%">R3</span></div></div>
       <div class="method-track"><b>Alerts</b><div class="track-body"><span data-alert="0" style="--start:20%;--length:7%">A1</span><span data-alert="1" style="--start:60%;--length:7%">A2</span><span data-alert="2" style="--start:91%;--length:7%">A3</span></div></div>
       <div class="method-axis"><span>0 s</span><span>2 s</span><span>4 s</span><span>6 s</span><span>8 s</span><span>10 s</span></div>
     </figure>
-    <dl class="method-metrics" aria-live="polite"><div><dt>Matched</dt><dd id="method-matched">1</dd></div><div><dt>Missed</dt><dd id="method-missed">2</dd></div><div><dt>Unmatched alerts</dt><dd id="method-unmatched">2</dd></div></dl>
+    <div class="method-audit-results"><dl class="method-metrics" aria-live="polite"><div><dt>Matched</dt><dd id="method-matched">1</dd></div><div><dt>Missed</dt><dd id="method-missed">2</dd></div><div><dt>Unmatched alerts</dt><dd id="method-unmatched">2</dd></div></dl><p id="method-pairs" aria-live="polite">A1 ↔ R1</p></div>
   </div>
 </section>
 
@@ -126,7 +126,27 @@
     <article data-deck-panel data-label="Annotation audit" id="dataset-audit"><img src="assets/metrology.webp" alt="Concept metrology laboratory" loading="lazy"><div><h3>Annotation and event provenance</h3><p>Operational reference events derive from expert sample annotations. Their correspondence with independently reconciled clinical episodes remains unverified.</p><a href="evidence.html#experiment-provenance">Inspect the evidence record ↗</a></div></article>
   </div>
 </section>
-<section id="figures"><div class="eyebrow">03 / DATA PORTRAIT</div><h2>Inside the target dataset</h2><div class="visual-grid" data-research-deck><figure data-deck-panel data-label="Cohort" id="figure-cohort"><svg viewBox="0 0 340 220" role="img" aria-label="FoG-STAR v3 participant count 22 and sample frequency 60 hertz"><rect width="340" height="220" fill="#edf1ea"/><g fill="#285e60"><circle cx="26" cy="30" r="7"/><circle cx="54" cy="30" r="7"/><circle cx="82" cy="30" r="7"/><circle cx="110" cy="30" r="7"/><circle cx="138" cy="30" r="7"/><circle cx="166" cy="30" r="7"/><circle cx="194" cy="30" r="7"/><circle cx="222" cy="30" r="7"/><circle cx="250" cy="30" r="7"/><circle cx="278" cy="30" r="7"/><circle cx="306" cy="30" r="7"/><circle cx="26" cy="60" r="7"/><circle cx="54" cy="60" r="7"/><circle cx="82" cy="60" r="7"/><circle cx="110" cy="60" r="7"/><circle cx="138" cy="60" r="7"/><circle cx="166" cy="60" r="7"/><circle cx="194" cy="60" r="7"/><circle cx="222" cy="60" r="7"/><circle cx="250" cy="60" r="7"/><circle cx="278" cy="60" r="7"/><circle cx="306" cy="60" r="7"/></g><text x="22" y="125" font-family="Georgia" font-size="52" fill="#233c42">22</text><text x="22" y="149" font-family="system-ui" font-size="12" fill="#526064">Participants in v3</text><path d="M22 174H318" stroke="#a7b6ab"/><text x="22" y="198" font-family="system-ui" font-size="13" fill="#285e60">Nominal IMU sampling: 60 Hz</text></svg><figcaption>03 / Cohort and acquisition characteristics.</figcaption></figure><figure data-deck-panel data-label="Event matching" id="figure-events"><svg viewBox="0 0 340 220" role="img" aria-label="Conceptual event matching timeline, not experimental data"><rect width="340" height="220" fill="#f1ede5"/><g font-family="system-ui" font-size="12" fill="#344b50"><text x="20" y="35">Reference events</text><text x="20" y="100">Model alerts</text><text x="20" y="190">Time</text></g><g stroke="#b4b7ae"><path d="M20 64H320M20 129H320M20 172H320"/></g><g fill="#285e60"><rect x="62" y="52" width="65" height="24"/><rect x="225" y="52" width="58" height="24"/></g><g fill="#c66b43"><rect x="80" y="117" width="42" height="24"/><rect x="160" y="117" width="26" height="24"/></g><path d="M100 77V116" stroke="#285e60" stroke-dasharray="3 3"/><g font-family="system-ui" font-size="10" fill="#526064"><text x="72" y="154">Matched</text><text x="147" y="154">Unmatched</text><text x="231" y="91">Missed</text></g></svg><figcaption>04 / Event matching example. Schematic, not measured performance.</figcaption></figure></div></section><section id="resources" class="research-record" aria-labelledby="research-record-title">
+<section id="figures" aria-labelledby="dataset-portrait-title">
+<p class="eyebrow">EXTERNAL TARGET DATASET</p>
+<h2 id="dataset-portrait-title">Inside the target dataset</h2>
+<div class="dataset-portrait research-deck" data-research-deck>
+<article data-deck-panel data-label="Cohort" id="figure-cohort">
+<div class="dataset-readings">
+<dl><div><dt>Participants in v3</dt><dd>22</dd></div><div><dt>Nominal IMU rate</dt><dd>60 <span>Hz</span></dd></div></dl>
+<div class="dataset-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div><h3>Cohort and acquisition</h3><p>FoG-STAR v3 is the external target for the exploratory evaluation. The cohort and sampling rate describe the dataset release.</p><a href="evidence.html#experiment-provenance">Inspect dataset provenance ↗</a></div>
+</article>
+<article data-deck-panel data-label="Event matching" id="figure-events">
+<div class="dataset-readings">
+<dl><div><dt>Reference interval</dt><dd>R1</dd></div><div><dt>Model alert</dt><dd>A1</dd></div></dl>
+<p>One alert can match at most one reference event.</p>
+</div>
+<div><h3>How alerts become event counts</h3><p>The audit records matched events, missed events, and unmatched alerts. The synthetic timeline shows how overlap tolerance changes those counts.</p><a href="#event-audit">Run the matching audit ↗</a></div>
+</article>
+</div>
+</section>
+<section id="resources" class="research-record" aria-labelledby="research-record-title">
   <h2 id="research-record-title">Reproducibility and publication</h2>
   <p class="research-record-intro">Follow the evaluation from its archived dataset inputs through the analysis protocol and recorded workflow runs.</p>
   <div class="research-record-grid">
