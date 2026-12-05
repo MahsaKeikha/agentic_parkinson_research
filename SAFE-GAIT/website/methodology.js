@@ -51,6 +51,9 @@
       bar.title = matched ? 'Matches R' + (owner.get(index) + 1) : 'Unmatched alert';
       bar.setAttribute('aria-label', 'A' + (index + 1) + ': ' + bar.title);
     });
+    const pairs = [...owner].sort(([a], [b]) => a - b)
+      .map(([alert, ref]) => 'A' + (alert + 1) + ' ↔ R' + (ref + 1));
+    document.getElementById('method-pairs').textContent = pairs.length ? pairs.join(' · ') : 'No matched pairs';
     document.getElementById('method-matched').textContent = owner.size;
     document.getElementById('method-missed').textContent = reference.length - owner.size;
     document.getElementById('method-unmatched').textContent = alerts.length - owner.size;
