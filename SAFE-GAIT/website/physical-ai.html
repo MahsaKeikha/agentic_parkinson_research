@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Physical AI for Parkinson's Disease | SAFE-GAIT Robotics Research | Mahsa Keikha</title><meta name="description" content="Simulation-first embodied intelligence, runtime assurance and assistive robotics research for Parkinson's disease."><link rel="canonical" href="https://mahsakeikha.github.io/agentic_parkinson_research/physical-ai.html"><meta name="author" content="Mahsa Keikha"><meta property="og:title" content="Physical AI for Parkinson's Disease | SAFE-GAIT"><meta property="og:url" content="https://mahsakeikha.github.io/agentic_parkinson_research/physical-ai.html"><meta property="og:description" content="Safety-aware embodied AI, assistive robotics and gait monitoring research for Parkinson's disease."><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Physical AI for Parkinson's Disease","url":"https://mahsakeikha.github.io/agentic_parkinson_research/physical-ai.html","description":"Research program on safety-aware embodied intelligence and assistive robotics for Parkinson's disease.","author":{"@type":"Person","name":"Mahsa Keikha"},"about":[{"@type":"Thing","name":"Physical AI"},{"@type":"Thing","name":"Parkinson's disease"},{"@type":"Thing","name":"Assistive robotics"}],"isPartOf":{"@type":"WebSite","name":"SAFE-GAIT","url":"https://mahsakeikha.github.io/agentic_parkinson_research/"}}</script><link rel="stylesheet" href="safe-gait.css?v=atlas-return"><link rel="stylesheet" href="research-platform.css?v=4"><link rel="stylesheet" href="atlas-research.css?v=2"><script src="research-inspectors.js?v=signal-path" defer></script><link rel="stylesheet" href="physical-exhibit.css?v=workspace"><script src="physical-exhibit.js?v=matrix" defer></script><script src="physical-figures.js" defer></script><link rel="stylesheet" href="research-workspace.css"><script src="research-workspace.js" defer></script>
+</head><body class="atlas-research research-workspace physical-exhibit"><a class="skip" href="#main">Skip to content</a><nav class="site-nav" aria-label="Main navigation">
+<a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span>SAFE-GAIT</a><div class="nav-links"><a href="index.html">Overview</a><a href="physical-ai.html" aria-current="page">Physical AI</a><a href="evidence.html">Evidence</a><a href="index.html#methods">Methods</a></div><div class="site-nav-actions"><a class="atlas-return" href="https://multiagentaiatlas.com/">← AI Atlas</a><a class="source" href="https://github.com/MahsaKeikha/agentic_parkinson_research/tree/safe-gait-research/SAFE-GAIT">GitHub</a></div></nav><main id="main" class="physical-platform"><header class="hero hero-physical-ai">
+<img class="hero-img" src="assets/mobility-exhibit.webp" alt="" fetchpriority="high" width="1800" height="750">
+<div class="hero-copy"><p class="eyebrow">Assistive robotics research / SAFE-GAIT</p><h1>Physical AI</h1><p class="research-hero-subtitle">for human mobility</p><p class="lead">A simulation-first architecture for gait perception, selective cueing, and independent runtime assurance in Parkinson’s research.</p>
+<div class="actions"><a class="action primary" href="#scenario-replay">Inspect the supervisor replay</a><a class="action" href="#architecture">System architecture</a></div></div>
+<span class="image-label">Concept illustration · Proposed research setting</span>
+</header>
+<nav class="workspace-map" aria-label="Explore this page">
+  <div class="workspace-map-index">
+    <h2>Explore the research</h2>
+    <div class="workspace-routes"><a href="#architecture" data-image="assets/control-board.webp" data-description="Follow sensing, estimation, authorization and the decision record.">Architecture</a>
+<a href="#scenario-replay" data-image="assets/motion-lab.webp" data-description="Scrub recorded software traces for consent, timing and protective faults.">Scenario replay</a>
+<a href="#supervisor-lab" data-image="assets/imu.webp" data-description="Run the example supervisor or load a case from the 64-input matrix.">Control lab</a>
+<a href="#runtime-assurance" data-image="assets/actuator.webp" data-description="Change separation and speed to see which term expands the stopping envelope.">Runtime assurance</a>
+<a href="#validation" data-image="assets/metrology.webp" data-description="Inspect what would be required for simulation, bench testing and reviewed studies.">Validation</a>
+<a href="#research-gallery" data-image="assets/robotics.webp" data-description="Enlarge published figures and follow them into related SAFE-GAIT experiments.">Research figures</a>
+<a href="#collaboration" data-image="assets/mobility-exhibit.webp" data-description="Explore opportunities to collaborate on wearable sensing or runtime assurance.">Collaboration</a></div>
+  </div>
+  <div class="workspace-preview" hidden>
+    <img src="assets/control-board.webp" alt="" width="480" height="240" loading="lazy">
+    <div><strong>Architecture</strong><p>Follow sensing, estimation, authorization and the decision record.</p><a class="workspace-open" href="#architecture">Open section ↗</a></div>
+  </div>
+</nav>
+<section id="architecture" aria-labelledby="architecture-title">
+  <header class="signal-heading">
+    <p class="eyebrow">PROPOSED SYSTEM DESIGN</p>
+    <h2 id="architecture-title">From gait signal to auditable decision</h2>
+    <p>Select a stage to inspect its inputs, outputs, and the behavior captured in the replay.</p>
+  </header>
+  <div class="research-deck signal-path" data-research-deck>
+    <article data-deck-panel data-label="Sense" id="architecture-sense">
+      <figure class="signal-art"><img src="assets/imu.webp" alt="Wearable inertial sensor in a concept gait lab" width="640" height="360" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+      <div class="signal-readout">
+        <h3>Timestamp the measurement</h3>
+        <dl><div><dt>Input</dt><dd>Wearable IMU and optional depth frame</dd></div><div><dt>Output</dt><dd>Timestamped observation and freshness</dd></div></dl>
+        <p>A stale frame can trigger a protective stop.</p>
+        <a href="#scenario-replay" data-replay-case="stale">Inspect stale-frame replay ↗</a>
+      </div>
+    </article>
+    <article data-deck-panel data-label="Estimate" id="architecture-estimate">
+      <figure class="signal-art"><img src="assets/motion-lab.webp" alt="Concept motion analysis laboratory" width="640" height="360" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+      <div class="signal-readout">
+        <h3>Represent uncertainty</h3>
+        <dl><div><dt>Input</dt><dd>Recent observation window</dd></div><div><dt>Output</dt><dd>Freezing-of-gait estimate and uncertainty</dd></div></dl>
+        <p>High uncertainty suppresses cueing in the supervisor replay.</p>
+        <a href="#scenario-replay" data-replay-case="uncertain">Inspect uncertainty replay ↗</a>
+      </div>
+    </article>
+    <article data-deck-panel data-label="Authorize" id="architecture-authorize">
+      <figure class="signal-art"><img src="assets/control-board.webp" alt="Concept supervisory control board" width="640" height="360" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+      <div class="signal-readout">
+        <h3>Evaluate the cue request</h3>
+        <dl><div><dt>Input</dt><dd>Candidate estimate, consent, and protective constraints</dd></div><div><dt>Output</dt><dd>Supervisor state and reason</dd></div></dl>
+        <p>Consent withdrawal blocks a cue request. A protective fault can latch a stop.</p>
+        <a href="#scenario-replay" data-replay-case="withdraw_consent">Inspect consent withdrawal ↗</a>
+      </div>
+    </article>
+    <article data-deck-panel data-label="Record" id="architecture-record">
+      <figure class="signal-art"><img src="assets/robotics.webp" alt="Concept assistive robotics platform" width="640" height="360" loading="lazy" decoding="async"><figcaption>Concept illustration</figcaption></figure>
+      <div class="signal-readout">
+        <h3>Preserve the decision trail</h3>
+        <dl><div><dt>Input</dt><dd>Timestamped supervisor state and reason</dd></div><div><dt>Output</dt><dd>Inspectable software trace</dd></div></dl>
+        <p>The public simulation records decisions. Embodiment remains proposed.</p>
+        <a href="#scenario-replay" data-replay-case="nominal">Inspect the recorded trace ↗</a>
+      </div>
+    </article>
+  </div>
+</section>
+<section id="scenario-replay" aria-labelledby="replay-title">
+<div class="eyebrow">Executable verification / synthetic inputs</div>
+<h2 id="replay-title">Temporal supervisor replay</h2>
+<p>Inspect the state and reason emitted by the Python supervisor at every recorded step. Protective fault scenarios exercise whether the stop remains latched after the fault clears.</p>
+<div class="replay-workspace">
+<figure class="exhibit-scenario">
+  <img id="exhibit-scene" src="assets/motion-lab.webp" alt="" width="1200" height="600" loading="lazy">
+  <figcaption><span class="eyebrow">CONCEPT ILLUSTRATION</span><strong id="exhibit-scene-title">Nominal observation</strong><span id="exhibit-scene-note">Follow the recorded baseline to see when the supervisor becomes eligible to request a cue.</span></figcaption>
+</figure>
+<div class="replay-console"><div class="replay-presets" role="group" aria-label="Load a recorded trace at its key event">
+  <button type="button" data-replay-case="emergency">Emergency stop</button><button type="button" data-replay-case="stale">Stale observation</button><button type="button" data-replay-case="approach">Separation violation</button><button type="button" data-replay-case="withdraw_consent">Consent withdrawn</button>
+</div>
+  <div class="replay-toolbar">
+    <label for="replay-scenario">Scenario
+      <select id="replay-scenario" disabled>
+        <option value="nominal">Nominal observation</option>
+        <option value="emergency">Emergency stop</option>
+        <option value="stale">Stale sensor frame</option>
+        <option value="occlusion">Sensor occlusion</option>
+        <option value="approach">Separation violation</option>
+        <option value="uncertain">High uncertainty</option>
+        <option value="withdraw_consent">Consent withdrawn</option>
+      </select>
+    </label>
+    <button type="button" id="replay-play" disabled>Play trace</button>
+  </div>
+  <canvas id="replay-chart" width="1000" height="280" aria-label="Timeline of discrete supervisor states. Use the sample control to inspect the underlying values."></canvas>
+  <p class="replay-legend"><span></span> Injected condition, 2.0 to 3.9 s in non-nominal scenarios</p>
+  <label for="replay-sample">Sample time <output id="replay-time" for="replay-sample">0.0 s</output></label>
+  <input id="replay-sample" type="range" min="0" max="100" value="0" step="1" disabled>
+  <dl class="replay-readout"><div><dt>Supervisor state</dt><dd id="replay-state">Loading</dd></div><div><dt>Reason recorded</dt><dd id="replay-reason"></dd></div><div><dt>Motion authority</dt><dd>None</dd></div></dl>
+  <p class="replay-error" id="replay-error" role="status" hidden></p>
+</div>
+</div>
+<p class="replay-source">Software trace from 101 frames sampled at 0.1 s. <a href="assets/supervisor-replay.json" download>Download replay data</a> · <a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/physical-ai/synthetic_replay.py">Inspect the replay generator</a></p>
+</section>
+<section id="supervisor-lab"><div class="eyebrow">EXECUTABLE RESEARCH / SIMULATION ONLY</div><h2>Supervisory control lab</h2><p>Explore the implemented decision rule using synthetic inputs. Thresholds are illustrative, not clinical or hardware safety limits.</p><div class="exhibit-presets" role="group" aria-label="Load a synthetic control example" hidden>
+<button type="button" data-control-example="candidate">Cue candidate</button>
+<button type="button" data-control-example="uncertain">High uncertainty</button>
+<button type="button" data-control-example="stale">Stale frame</button>
+<button type="button" data-control-example="declined">Consent withdrawn</button>
+</div><div class="lab"><div><label>Observation age (seconds) <input id="age" type="number" min="0" max="2" step=".05" value=".05"></label><label>FoG probability <input id="prob" type="number" min="0" max="1" step=".05" value=".9"></label><label>Uncertainty <input id="unc" type="number" min="0" max="1" step=".05" value=".1"></label><label>Separation (metres) <input id="sep" type="number" min="0" max="5" step=".1" value="2"></label><label><input id="fault" type="checkbox"> Protective fault</label><label><input id="consent" type="checkbox" checked> Cue consent</label></div><div><small>SUPERVISOR OUTPUT</small><h3 id="decision" aria-live="polite">OFFER_CUE</h3><p id="exhibit-control-reason"></p><p>This simulation transmits zero robot commands.</p><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/physical-ai/supervisor.py">Inspect Python implementation</a></div></div><div class="outcome-matrix" id="outcome-matrix" aria-labelledby="matrix-title" hidden>
+<header class="matrix-header"><div><p class="eyebrow">SYNTHETIC CONTROL COVERAGE</p><h3 id="matrix-title">Supervisor outcome matrix</h3></div><button type="button" class="matrix-filter" data-outcome="all" aria-pressed="true">All 64 cases</button></header>
+<div class="matrix-body">
+<div>
+<div class="matrix-cells" id="matrix-cells" aria-hidden="true"></div>
+<div class="matrix-filters" role="group" aria-label="Filter cases by outcome">
+<button type="button" class="matrix-filter" data-outcome="STOP" aria-pressed="false">Stop <strong>56</strong></button>
+<button type="button" class="matrix-filter" data-outcome="ABSTAIN" aria-pressed="false">Abstain <strong>4</strong></button>
+<button type="button" class="matrix-filter" data-outcome="OBSERVE" aria-pressed="false">Observe <strong>3</strong></button>
+<button type="button" class="matrix-filter" data-outcome="OFFER_CUE" aria-pressed="false">Offer cue <strong>1</strong></button>
+</div>
+</div>
+<div class="matrix-inspector">
+<label for="matrix-case">Inspect an input combination</label>
+<select id="matrix-case"></select>
+<div id="matrix-inputs" aria-live="polite"></div>
+<button id="matrix-load" type="button">Load into control lab ↑</button>
+</div>
+</div>
+<p class="matrix-note">Each cell is one combination of six binary inputs. Counts describe the synthetic grid. Clinical performance and physical safety require separate evaluation.</p>
+</div>
+<noscript><p>Synthetic outcomes across 64 cases: 56 stop, 4 abstain, 3 observe, and 1 offer cue. Enable JavaScript to inspect individual cases.</p></noscript></section><section id="runtime-assurance"><div class="eyebrow">ENGINEERING LAB / IMPLEMENTED SOFTWARE</div><h2>Runtime assurance and stopping distance</h2><p>Explore the separation envelope used by the temporal supervisor. This interactive model illustrates one protective constraint, not a complete controller or a certified safety function.</p><figure class="assurance-material"><img src="assets/metrology.webp" alt="" loading="lazy" width="760" height="500"><figcaption>Concept render of an actuator metrology bench. Measured braking and response times would be needed to validate a physical envelope.</figcaption></figure><div class="assurance-presets" role="group" aria-label="Separation model scenarios" hidden>
+<button type="button" data-envelope="clear">Nominal clearance</button>
+<button type="button" data-envelope="close">Closing too fast</button>
+<button type="button" data-envelope="fault">Protective fault</button>
+</div><div class="assurance"><div><svg viewBox="0 0 420 240" role="img" aria-label="Interactive schematic of robot and human separation"><defs><pattern id="mesh" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#29445d" stroke-width=".7"/></pattern></defs><rect width="420" height="240" fill="#091927"/><rect width="420" height="240" fill="url(#mesh)"/><circle id="envelope" cx="85" cy="110" r="60" fill="#c57853" fill-opacity=".16" stroke="#a15e42" stroke-dasharray="5 4"/><g transform="translate(85 110)"><rect x="-23" y="-25" width="46" height="50" rx="10" fill="#397d9a"/><rect x="-29" y="-20" width="7" height="40" rx="3" fill="#253638"/><rect x="22" y="-20" width="7" height="40" rx="3" fill="#253638"/><circle r="10" fill="#a8d4cb"/></g><g id="person" transform="translate(205 110)" fill="#536475"><circle cy="-15" r="10"/><rect x="-12" y="-2" width="24" height="30" rx="10"/><path d="M-7 25L-10 43M7 25L10 43" stroke="#536475" stroke-width="7" stroke-linecap="round"/></g><text x="15" y="225" font-size="11" fill="#d0e2f1">Conceptual top view / not to physical scale</text></svg><p class="equation">d<sub>safe</sub> = d<sub>0</sub> + vT + v²/(2a)</p><dl class="envelope-budget" aria-label="Components of required separation">
+<div><dt>Baseline</dt><dd>1.00 m</dd></div>
+<div><dt>Response travel</dt><dd id="envelope-response"></dd></div>
+<div><dt>Braking travel</dt><dd id="envelope-braking"></dd></div>
+</dl></div><div class="assurance-controls"><label for="closing">Closing speed <output id="closing-value"></output></label><input id="closing" type="range" min="0" max="1.5" step=".05" value=".5"><label for="distance">Separation <output id="distance-value"></output></label><input id="distance" type="range" min=".5" max="5" step=".1" value="2"><label><input id="estop" type="checkbox"> Protective fault</label><div class="readout"><small>Required separation</small><strong id="required"></strong><small>Separation margin</small><strong id="envelope-margin"></strong><small>Constraint evaluation</small><strong id="constraint" aria-live="polite"></strong></div><p>Illustrative parameters: 1 m baseline, 0.25 s response allowance, 0.5 m/s² braking assumption. Motion is never authorized by this demonstration.</p></div></div><details class="module derivation"><summary>Model assumptions and derivation</summary><p>The separation bound adds baseline clearance, travel during the response allowance, and the braking distance for constant deceleration. The demonstration fixes these three parameters. An engineering validation would need uncertainty bounds for relative speed, response time, and achievable deceleration, plus measured stopping behavior under faults.</p></details><div class="research-deck" data-research-deck>
+<article data-deck-panel data-label="Latched stop" id="assurance-stop"><img src="assets/actuator.webp" alt="Concept view of an assistive robotics drive assembly" loading="lazy" decoding="async"><div><h3>Examine a latched stop</h3><p>Startup, invalid data, emergency, and timing faults can enter a stop state. The recorded emergency case shows why clearing a fault is different from resetting the latch.</p><a href="#scenario-replay" data-replay-case="emergency">Open the emergency replay ↗</a></div></article>
+<article data-deck-panel data-label="Cue policy" id="assurance-cue"><img src="assets/control-board.webp" alt="Concept supervisory control board" loading="lazy" decoding="async"><div><h3>Inspect the constraints on cueing</h3><p>Consent, uncertainty, persistence, and refractory constraints govern cue requests. Review the recorded consent change to inspect the resulting state.</p><a href="#scenario-replay" data-replay-case="withdraw_consent">Open the consent replay ↗</a></div></article>
+<article data-deck-panel data-label="Software evidence" id="assurance-tests"><img src="assets/metrology.webp" alt="Concept actuator metrology bench" loading="lazy" decoding="async"><div><h3>Trace the regression evidence</h3><p>Automated software tests passed in the linked run. Physical stop latency and clinical performance remain unevaluated here.</p><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/actions/runs/47155657768">View the test run ↗</a></div></article>
+</div><p><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/physical-ai/temporal_supervisor.py">Supervisor source code</a> · <a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/physical-ai/test_temporal_supervisor.py">Regression tests</a> · <a href="https://github.com/MahsaKeikha/agentic_parkinson_research/actions/runs/47155657768">Successful test run</a> · <a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/physical-ai/RESEARCH_ROADMAP.md">Research roadmap</a></p></section><section id="validation"><p class="eyebrow">VALIDATION ROADMAP</p><h2>What would it take to validate the system?</h2><p>Open each stage to inspect the evidence required before moving forward.</p><div class="pipeline-grid roadmap"><a href="#replay"><img src="assets/motion-lab.webp" alt="" width="360" height="200" loading="lazy"><b>Offline replay</b><span>Inspect validation plan ↗</span></a><a href="#simulation"><img src="assets/mobile-system.webp" alt="" width="360" height="200" loading="lazy"><b>ROS 2 simulation</b><span>Inspect validation plan ↗</span></a><a href="#bench"><img src="assets/metrology.webp" alt="" width="360" height="200" loading="lazy"><b>Bench testing</b><span>Inspect validation plan ↗</span></a><a href="#human"><img src="assets/mobility-exhibit.webp" alt="" width="360" height="200" loading="lazy"><b>Reviewed human studies</b><span>Inspect validation plan ↗</span></a></div><details id="replay" class="module"><summary>Offline replay</summary><p class="eyebrow">Perception experiment executed; robotic replay proposed</p><p>Use timestamped wearable observations to replay a fixed source-trained classifier. Match causal alerts to expert-derived reference events one to one. Report missed events, unmatched alerts per annotated hour and abstention coverage.</p><pre>for each recording in chronological order:
+    extract causal window
+    compute source-trained prediction
+    apply fixed source-only policy
+    log alert or abstention
+match alerts to reference events</pre><p>This describes the perception evaluation, not a completed robotic cueing experiment.</p><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/run_verified_v3.py">Evaluation algorithm</a> · <a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/cross_dataset_events.py">Event matching code</a> · <a href="https://github.com/MahsaKeikha/agentic_parkinson_research/actions/runs/47014639000">Executed experiment</a></details><details id="simulation" class="module"><summary>ROS 2 simulation</summary><p class="eyebrow">Proposed implementation</p><p>Proposed deterministic supervisor: reject stale or invalid observations, stop on protective faults, abstain on uncertain perception, and permit a cue only under a reviewed policy. Motion permission is independent of classifier confidence.</p><pre>if protective_fault or stale_observation:
+    STOP
+elif uncertainty_exceeds_limit:
+    ABSTAIN
+elif cue_policy_allows and possible_freezing:
+    OFFER_CUE
+else:
+    OBSERVE</pre><p>Fault injection will cover occlusion, communication loss and contradictory sensors. The pseudocode is a design specification. A separate Python temporal supervisor is implemented and tested; ROS 2 integration remains pending.</p><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/physical-ai/RESEARCH_ROADMAP.md">Architecture and simulation requirements</a></details><details id="bench" class="module"><summary>Bench testing</summary><p class="eyebrow">Proposed protocol; hardware not selected</p><p>Test independent protective stops, watchdog expiry, separation monitoring and bounded motion on an isolated test fixture before human exposure. Record command and measured stop timestamps, fault conditions and recovery behavior.</p><p>Stop latency = measured stop time minus fault detection time. Acceptance limits must be derived from the selected hardware and risk assessment, not assumed here.</p><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/physical-ai/RESEARCH_ROADMAP.md">Hardware safety requirements</a></details><details id="human" class="module"><summary>Reviewed human studies</summary><p class="eyebrow">Not initiated; ethics and clinical review required</p><p>Define eligibility, consent, clinician-approved cueing, adverse-event monitoring and stopping criteria before recruitment. Compare supervised assistance with an appropriate control condition. Report participant-level outcomes and uncertainty.</p><p>No autonomous contact, lifting or fall catching. No clinical benefit is established.</p><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/SCIENTIFIC_VALIDATION_PROTOCOL.md">Existing perception validation protocol</a> · <a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/physical-ai/RESEARCH_ROADMAP.md">Proposed robotics governance</a></details><p>Evaluate missed events, false cues, stop latency, separation violations, sensor faults and human override. No autonomous lifting, fall catching or physical contact is in the initial scope.</p><p><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/physical-ai/RESEARCH_ROADMAP.md">Read the technical research roadmap</a></p></section><section id="research-gallery"><div class="eyebrow">VISUAL RESEARCH ATLAS / EXTERNAL LITERATURE</div><h2>Experimental literature</h2><p>Published examples of mobile robotics, biomechanics and control engineering that inform the research direction. These are not SAFE-GAIT hardware or experimental results.</p><div class="photo-atlas research-deck signal-path literature-console" data-research-deck><article data-deck-panel data-label="Embodiment" id="literature-embodiment"><a href="https://mdpi-res.com/sensors/sensors-21-06786/article_deploy/html/images/sensors-21-06786-g002-550.jpg"><img src="assets/literature/guffanti-002.jpg" alt="Mobile platform and depth-sensing hardware" width="550" loading="lazy"></a><div><small>EXTERNAL RESEARCH / FIGURE 2</small><h3>Robotic embodiment</h3><p>Inspect how depth-sensing hardware is mounted on a mobile platform. SAFE-GAIT’s proposed architecture uses timestamped observations as its input.</p><a href="#architecture">Explore SAFE-GAIT research</a><p class="credit">Guffanti et al., Sensors 2021, 21, 6786. <a href="https://doi.org/10.3390/s21206786">Source</a> / <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Unmodified figure.</p></div></article><article data-deck-panel data-label="Motion analysis" id="literature-motion"><a href="https://mdpi-res.com/sensors/sensors-21-06786/article_deploy/html/images/sensors-21-06786-g008-550.jpg"><img src="assets/literature/guffanti-008.jpg" alt="Motion capture and walking experiment" width="550" loading="lazy"></a><div><small>EXTERNAL RESEARCH / FIGURE 8</small><h3>Human motion analysis</h3><p>Inspect the motion capture setup and walking pathway. The offline replay plan connects timed observations with reference events.</p><a href="#replay">Explore SAFE-GAIT research</a><p class="credit">Guffanti et al., Sensors 2021, 21, 6786. <a href="https://doi.org/10.3390/s21206786">Source</a> / <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Unmodified figure.</p></div></article><article data-deck-panel data-label="Spatial intelligence" id="literature-spatial"><a href="https://mdpi-res.com/sensors/sensors-21-06786/article_deploy/html/images/sensors-21-06786-g010-550.jpg"><img src="assets/literature/guffanti-010.jpg" alt="Navigation maps and measured gait trajectories" width="550" loading="lazy"></a><div><small>EXTERNAL RESEARCH / FIGURE 10</small><h3>Spatial intelligence</h3><p>Compare the navigation maps and measured walking trajectories. The proposed ROS 2 stage would test how changing observations affect the robot’s decisions.</p><a href="#simulation">Explore SAFE-GAIT research</a><p class="credit">Guffanti et al., Sensors 2021, 21, 6786. <a href="https://doi.org/10.3390/s21206786">Source</a> / <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Unmodified figure.</p></div></article><article data-deck-panel data-label="Engineering" id="literature-engineering"><a href="https://mdpi-res.com/sensors/sensors-21-06786/article_deploy/html/images/sensors-21-06786-g007-550.jpg"><img src="assets/literature/guffanti-007.jpg" alt="Measured controller response in external research" width="550" loading="lazy"></a><div><small>EXTERNAL RESEARCH / FIGURE 7</small><h3>Experimental engineering</h3><p>Inspect the measured controller response. SAFE-GAIT’s proposed bench stage would measure when the system detects a fault and when motion stops.</p><a href="#bench">Explore SAFE-GAIT research</a><p class="credit">Guffanti et al., Sensors 2021, 21, 6786. <a href="https://doi.org/10.3390/s21206786">Source</a> / <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Unmodified figure.</p></div></article></div>
+<dialog class="literature-viewer" aria-labelledby="literature-viewer-title">
+<header><h3 id="literature-viewer-title">Published research figure</h3><form method="dialog"><button type="submit" autofocus>Close</button></form></header>
+<figure><img id="literature-expanded" alt=""><figcaption>Guffanti et al., Sensors 2021 · CC BY 4.0 · Unmodified figure</figcaption></figure>
+<a id="literature-original" href="https://doi.org/10.3390/s21206786">Open original figure ↗</a>
+</dialog></section><section id="collaboration" class="exhibit-collaboration" aria-labelledby="collaboration-title">
+<p class="eyebrow">RESEARCH COLLABORATION</p>
+<h2 id="collaboration-title">Bring a mobility research question.</h2>
+<p>Discuss a collaboration in wearable sensing, runtime assurance, or simulation-based validation.</p>
+<div class="actions"><a class="action primary" href="mailto:mahsa@connectioncare.net?subject=SAFE-GAIT%20Physical%20AI%20research%20collaboration">Discuss a collaboration</a><a class="action" href="evidence.html">Explore the evidence register</a></div>
+</section></main><footer><p><strong>Mahsa Keikha, Ph.D.</strong><br>Research inquiries and collaboration: <a href="mailto:mahsa@connectioncare.net">mahsa@connectioncare.net</a></p>Research concept, not a medical device or clinical service.</footer><script>function openModule(){const el=document.getElementById(location.hash.slice(1));if(el&&el.tagName==="DETAILS"){el.open=true;el.scrollIntoView({block:"start"});}}window.addEventListener("hashchange",openModule);document.querySelectorAll(".roadmap a").forEach(a=>a.addEventListener("click",()=>{const el=document.getElementById(a.hash.slice(1));if(el)el.open=true;}));openModule();</script><script>(()=>{const g=id=>document.getElementById(id);function refresh(){const v=+g("closing").value,d=+g("distance").value,response=.25*v,braking=v*v,s=1+response+braking;g("envelope-response").textContent=response.toFixed(2)+" m";g("envelope-braking").textContent=braking.toFixed(2)+" m";g("closing-value").textContent=v.toFixed(2)+" m/s";g("distance-value").textContent=d.toFixed(2)+" m";g("required").textContent=s.toFixed(2)+" m";g("envelope-margin").textContent=(d-s).toFixed(2)+" m";const stop=g("estop").checked||d<s;g("constraint").textContent=stop?"STOP":"Constraint satisfied";g("constraint").style.color=stop?"#ffad9d":"#72f4e2";g("envelope").setAttribute("r",s*55);g("person").setAttribute("transform","translate("+(85+d*55)+" 110)");}["closing","distance","estop"].forEach(id=>g(id).addEventListener("input",refresh));refresh();})();</script><script src="supervisor-replay.js?v=4" defer></script></body></html>
