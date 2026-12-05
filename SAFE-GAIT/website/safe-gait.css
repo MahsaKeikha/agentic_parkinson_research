@@ -108,3 +108,21 @@ footer { padding: 28px 0; font-size: .9rem; }
   .project-rail > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   .gallery-links, .visual-grid, .photo-atlas, .lab, .assurance { grid-template-columns: 1fr; }
 }
+
+.site-nav-actions { display: flex; align-items: center; gap: 6px; }
+.site-nav .atlas-return {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  color: var(--accent);
+  font-size: .86rem;
+  font-weight: 650;
+}
+.site-nav .atlas-return:hover { color: #071523; background: var(--accent); }
+@media(max-width: 420px) {
+  .site-nav-actions .source { padding-inline: 6px; }
+  .site-nav .atlas-return { padding-inline: 5px; }
+}
