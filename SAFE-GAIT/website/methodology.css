@@ -4,7 +4,7 @@
   align-items: end;
   flex-wrap: wrap;
   gap: 12px 28px;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 .methods-intro h2, .method-demo-head h3 { margin: 0; }
 .methods-intro > p { color: var(--muted); max-width: 40ch; margin: 0; }
@@ -43,7 +43,7 @@
 }
 .method-panel[hidden] { display: none; }
 .method-copy { align-self: center; padding: clamp(18px,3vw,40px); }
-.method-copy h3, .method-demo-head h3 { font-size: clamp(1.35rem,2.7vw,2.3rem); font-weight: 590; }
+.method-copy h3, .method-demo-head h3 { font-size: clamp(1.2rem,2vw,1.75rem); font-weight: 590; }
 .method-panel img { display: block; width: 100%; height: 100%; max-height: 340px; object-fit: cover; }
 .method-schematic { padding: clamp(15px,3vw,36px); margin: 0; display: grid; align-content: center; gap: 8px; }
 .method-schematic > div, .method-metrics > div { border: 1px solid var(--line); padding: 8px 12px; background: #0a111c; }
