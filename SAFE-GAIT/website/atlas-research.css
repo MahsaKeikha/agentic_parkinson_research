@@ -96,3 +96,10 @@ body.atlas-research {
 }
 .atlas-research main .hero h1 { margin: 10px 0 6px; }
 .atlas-research main .hero .lead { font-size: var(--atlas-body); margin-top: 8px; }
+.atlas-research .publication-review summary {
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 650;
+}
+.atlas-research #runtime-assurance .research-deck { margin-top: 12px; }
