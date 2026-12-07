@@ -1,0 +1,43 @@
+{
+  "scope": "synthetic software only",
+  "seed": 20261206,
+  "trials_per_fault": 1000,
+  "provenance": "Local execution of manually transcribed equivalent supervisor and benchmark from commit ff62dd94f347edbf84c0b1fe57d2c4f3c1474cad; exact checkout CI verification pending",
+  "nominal_frames": 92633,
+  "nominal_stops": 0,
+  "post_fault_frames": 40000,
+  "latched_frames": 40000,
+  "faults": {
+    "emergency": {
+      "fault_frames": 10176,
+      "correct_frames": 10176,
+      "first_sample_correct": 1000
+    },
+    "stale": {
+      "fault_frames": 10436,
+      "correct_frames": 10436,
+      "first_sample_correct": 1000
+    },
+    "occlusion": {
+      "fault_frames": 10400,
+      "correct_frames": 10400,
+      "first_sample_correct": 1000
+    },
+    "separation": {
+      "fault_frames": 10220,
+      "correct_frames": 10220,
+      "first_sample_correct": 1000
+    },
+    "uncertainty": {
+      "fault_frames": 10431,
+      "correct_frames": 10431,
+      "first_sample_correct": 1000
+    },
+    "consent": {
+      "fault_frames": 10465,
+      "correct_frames": 10465,
+      "first_sample_correct": 1000
+    }
+  },
+  "limitations": "No physical latency, clinical validation, independent fault model or reset recovery assessment."
+}
