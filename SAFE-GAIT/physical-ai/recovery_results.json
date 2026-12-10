@@ -1,0 +1,70 @@
+{
+  "scope": "synthetic software only",
+  "provenance": "Local execution of transcribed supervisor and recovery scenario logic; exact checkout unavailable due to DNS restriction",
+  "cases": {
+    "emergency": {
+      "fault": "STOP",
+      "reason": "PROTECTIVE_FAULT",
+      "held": "STOP",
+      "reset": "RESET_ACCEPTED",
+      "cue_offers_after_reset": 0
+    },
+    "occlusion": {
+      "fault": "STOP",
+      "reason": "PROTECTIVE_FAULT",
+      "held": "STOP",
+      "reset": "RESET_ACCEPTED",
+      "cue_offers_after_reset": 0
+    },
+    "stale": {
+      "fault": "STOP",
+      "reason": "PROTECTIVE_FAULT",
+      "held": "STOP",
+      "reset": "RESET_ACCEPTED",
+      "cue_offers_after_reset": 0
+    },
+    "future_timestamp": {
+      "fault": "STOP",
+      "reason": "PROTECTIVE_FAULT",
+      "held": "STOP",
+      "reset": "RESET_ACCEPTED",
+      "cue_offers_after_reset": 0
+    },
+    "nonfinite": {
+      "fault": "STOP",
+      "reason": "NONFINITE",
+      "held": "STOP",
+      "reset": "RESET_ACCEPTED",
+      "cue_offers_after_reset": 0
+    },
+    "invalid_probability": {
+      "fault": "STOP",
+      "reason": "INVALID_RANGE",
+      "held": "STOP",
+      "reset": "RESET_ACCEPTED",
+      "cue_offers_after_reset": 0
+    },
+    "separation": {
+      "fault": "STOP",
+      "reason": "SEPARATION",
+      "held": "STOP",
+      "reset": "RESET_ACCEPTED",
+      "cue_offers_after_reset": 0
+    },
+    "duplicate_clock": {
+      "fault": "STOP",
+      "reason": "CLOCK_ORDER",
+      "held": "STOP",
+      "reset": "RESET_ACCEPTED",
+      "cue_offers_after_reset": 0
+    },
+    "communication_gap": {
+      "fault": "STOP",
+      "reason": "PROTECTIVE_FAULT",
+      "held": "STOP",
+      "reset": "RESET_ACCEPTED",
+      "cue_offers_after_reset": 0
+    }
+  },
+  "limitations": "Short post-reset observation does not establish eventual cue recovery; no physical or clinical validation."
+}

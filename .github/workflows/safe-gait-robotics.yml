@@ -1,0 +1,24 @@
+name: SAFE-GAIT Robotics Safety Tests
+on:
+  push:
+    branches: [safe-gait-research]
+    paths: ['SAFE-GAIT/physical-ai/**', '.github/workflows/safe-gait-robotics.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s SAFE-GAIT/physical-ai -p 'test_*.py' -v
+      - name: Execute synthetic scenario replay
+        run: python SAFE-GAIT/physical-ai/synthetic_replay.py > synthetic-replay.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: safe-gait-synthetic-replay
+          path: synthetic-replay.json
+          if-no-files-found: error

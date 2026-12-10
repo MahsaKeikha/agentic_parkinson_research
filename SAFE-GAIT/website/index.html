@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAFE-GAIT | Parkinson's Freezing of Gait, Wearable Sensors and Trustworthy AI</title>
+<meta name="description" content="SAFE-GAIT investigates distribution shift, selective prediction and event-level reliability in wearable freezing-of-gait detection for Parkinson's disease. Explore the research methodology, datasets and reproducibility resources.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="SAFE-GAIT | Trustworthy AI for Parkinson's Freezing-of-Gait Research">
+<meta property="og:image" content="https://mahsakeikha.github.io/agentic_parkinson_research/assets/safe-gait-frontier.webp">
+<meta property="og:description" content="A reproducible research project investigating when distribution-shift warnings fail in wearable gait monitoring.">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ResearchProject","name":"SAFE-GAIT","description":"Exploratory research on distribution shift and wearable freezing-of-gait detection in Parkinson's disease.","keywords":["Parkinson's disease","freezing of gait","wearable sensors","trustworthy AI","distribution shift","cross-dataset validation"],"url":"https://github.com/MahsaKeikha/agentic_parkinson_research/tree/safe-gait-research/SAFE-GAIT"}</script>
+<link rel="stylesheet" href="safe-gait.css?v=atlas-return"><link rel="stylesheet" href="research-platform.css?v=4"><link rel="stylesheet" href="methodology.css?v=compact-audit"><script src="methodology.js?v=compact-audit" defer></script><link rel="stylesheet" href="reproducibility.css"><link rel="stylesheet" href="signal-lab.css?v=1"><script src="signal-lab.js?v=1" defer></script><link rel="stylesheet" href="atlas-research.css?v=2"><script src="research-inspectors.js?v=1" defer></script><link rel="stylesheet" href="research-workspace.css"><script src="research-workspace.js" defer></script>
+</head>
+<body class="atlas-research research-workspace compact-overview">
+<a class="skip" href="#main">Skip to content</a><nav class="site-nav" aria-label="Main navigation">
+<a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span>SAFE-GAIT</a><div class="nav-links"><a href="index.html" aria-current="page">Overview</a><a href="physical-ai.html">Physical AI</a><a href="evidence.html">Evidence</a><a href="index.html#methods">Methods</a></div><div class="site-nav-actions"><a class="atlas-return" href="https://multiagentaiatlas.com/">← AI Atlas</a><a class="source" href="https://github.com/MahsaKeikha/agentic_parkinson_research/tree/safe-gait-research/SAFE-GAIT">GitHub</a></div></nav>
+<main id="main">
+<header class="hero hero-index">
+<img class="hero-img" src="assets/safe-gait-frontier.webp" alt="" fetchpriority="high" width="1700" height="723">
+<div class="hero-copy"><p class="eyebrow">Research platform · Parkinson’s gait</p><h1>SAFE-GAIT</h1><p class="research-hero-subtitle">The intelligence behind a step</p><p class="lead">Explore how wearable signals become research decisions, and how assistive systems handle uncertainty before acting.</p>
+<div class="actions"><a class="action primary" href="#signal-lab">Enter the signal lab</a><a class="action" href="physical-ai.html">Explore Physical AI ↗</a></div></div>
+<span class="image-label">Concept visualization</span>
+</header>
+<nav class="workspace-map" aria-label="Explore this page">
+  <div class="workspace-map-index">
+    <h2>Explore the research</h2>
+    <div class="workspace-routes"><a href="#signal-lab" data-image="assets/imu.webp" data-description="Change a synthetic wearable signal and inspect what the illustrative policy decides.">Signal lab</a>
+<a href="#physical-research" data-image="assets/actuator.webp" data-description="Connect wearable observations to the proposed robotics supervisor.">Physical research</a>
+<a href="#methods" data-image="assets/methods-sensor.webp" data-description="Trace the fixed source policy, causal scoring and event audit.">Methods</a>
+<a href="#data" data-image="assets/evidence-calibration.webp" data-description="Compare the source and external-target datasets and inspect their annotations.">Data provenance</a>
+<a href="#figures" data-image="assets/motion-lab.webp" data-description="Inspect the published figure views for the external target dataset.">Dataset figures</a>
+<a href="#resources" data-image="assets/reproducibility-lab.webp" data-description="Find the archived workflow, research materials and publication status.">Reproducibility</a></div>
+  </div>
+  <div class="workspace-preview" hidden>
+    <img src="assets/imu.webp" alt="" width="480" height="240" loading="lazy">
+    <div><strong>Signal lab</strong><p>Change a synthetic wearable signal and inspect what the illustrative policy decides.</p><a class="workspace-open" href="#signal-lab">Open section ↗</a></div>
+  </div>
+</nav>
+
+
+<section id="signal-lab" class="signal-lab" aria-labelledby="signal-lab-title">
+  <header class="signal-head"><div><p class="eyebrow">Interactive synthetic replay</p><h2 id="signal-lab-title">Follow the signal to a decision.</h2></div>
+  <p>Compare clean input, distribution shift, and missing data. Scrub across eight synthetic windows to inspect what the quality gate does.</p></header>
+  <div class="signal-console">
+    <div class="signal-controls">
+      <div id="signal-presets" class="signal-presets" role="group" aria-label="Replay signal conditions">
+        <button type="button" data-signal="reference" aria-pressed="true">Reference</button>
+        <button type="button" data-signal="shift" aria-pressed="false">Shifted signal</button>
+        <button type="button" data-signal="dropout" aria-pressed="false">Sensor dropout</button>
+      </div>
+      <label for="signal-window">Replay window <output id="signal-window-number" for="signal-window">1 / 8</output></label>
+      <input id="signal-window" type="range" min="0" max="7" value="0">
+      <button id="signal-play" type="button">Play replay</button>
+    </div>
+    <div class="signal-stage">
+      <figure aria-label="Eight synthetic windows, with bars showing each illustrative score">
+        <figcaption>Synthetic window scores · higher bars indicate higher scores</figcaption>
+        <div id="signal-bars" class="signal-bars"></div>
+      </figure>
+      <div class="signal-decision" role="status" aria-atomic="true">
+        <p class="eyebrow">Current window</p>
+        <h3 id="signal-decision">Evaluating illustrative input</h3>
+        <p id="signal-explanation"></p>
+        <dl><div><dt>Illustrative score</dt><dd id="signal-score">—</dd></div><div><dt>Input quality</dt><dd id="signal-quality">—</dd></div></dl>
+      </div>
+    </div>
+    <div class="signal-lab-foot">
+      <details><summary>Inspect the demonstration rule</summary><p>The example uses a score threshold of 0.60 and a quality floor of 0.70. Missing or low-quality input abstains before any score is evaluated. These illustrative thresholds are independent of the research model and do not predict real events.</p></details>
+      <a href="#methods">Compare with the research methodology ↗</a>
+    </div>
+  </div>
+</section>
+<section id="physical-research" class="signal-research">
+  <div class="signal-head"><div><p class="eyebrow">Research program</p><h2>From wearable sensing to robotic supervision.</h2></div><p id="status">Exploratory research. Full-release evaluation and the manuscript are in progress. Clinical efficacy and deployment safety have not been established.</p></div>
+  <div class="research-deck" data-research-deck>
+<article data-deck-panel data-label="System architecture" id="program-architecture"><img src="assets/actuator.webp" alt="Concept assistive robotics actuator" loading="lazy" decoding="async"><div><h3>Inspect the physical architecture</h3><p>Trace the handoff from wearable sensing to the independent supervisor and planned robotic embodiment.</p><a href="physical-ai.html#architecture">Inspect the architecture ↗</a></div></article>
+<article data-deck-panel data-label="Supervisor replay" id="program-supervisor"><img src="assets/motion-lab.webp" alt="Concept instrumented mobility laboratory" loading="lazy" decoding="async"><div><h3>Replay a supervisor decision</h3><p>Select a recorded synthetic time point and see how the supervisor handles faults and consent.</p><a href="physical-ai.html#scenario-replay">Open recorded replay ↗</a></div></article>
+  </div>
+  <p><a href="evidence.html">Explore experiments and evidence artifacts ↗</a></p>
+</section>
+<section id="methods" class="methods-lab" aria-labelledby="methods-title">
+  <div class="methods-intro"><div><p class="eyebrow">Experimental protocol</p><h2 id="methods-title">Research methodology</h2></div><p>Fit the policy on Daphnet. Freeze it before transfer. Audit decisions on FoG-STAR v3 at the level of events.</p></div>
+  <div class="methods-pipeline">
+    <div class="method-stages" aria-label="Experimental stages">
+      <button type="button" id="method-tab-source" aria-controls="method-source">Source <strong>Daphnet</strong></button>
+      <button type="button" id="method-tab-model" aria-controls="method-model">Model <strong>FoG classifier</strong></button>
+      <button type="button" id="method-tab-target" aria-controls="method-target">Transfer <strong>FoG-STAR v3</strong></button>
+      <button type="button" id="method-tab-audit" aria-controls="method-audit">Audit <strong>Reliability</strong></button>
+    </div>
+    <article class="method-panel" id="method-source" aria-labelledby="method-tab-source">
+      <div class="method-copy"><p class="eyebrow">Training &amp; calibration</p><h3>Build the source policy</h3><p>Daphnet recordings provide the labeled inertial windows used to fit the classifier and calibrate source-only operating rules. The validation protocol specifies participant-grouped model selection.</p><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/SCIENTIFIC_VALIDATION_PROTOCOL.md">Read the validation protocol</a></div>
+      <img src="assets/methods-sensor.webp" alt="Concept photograph of a wearable inertial sensor in a gait laboratory" width="960" height="640" loading="lazy">
+    </article>
+    <article class="method-panel" id="method-model" aria-labelledby="method-tab-model">
+      <div class="method-copy"><p class="eyebrow">Frozen inference</p><h3>Score at the window end</h3><p>The reference replay extracts two-second windows with a one-second hop. The score and source-calibrated acceptance gate jointly determine whether a window can contribute to an alert.</p><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/cross_dataset_events.py">Inspect the event replay implementation</a></div>
+      <dl class="method-schematic"><div><dt>Input</dt><dd>2 s accelerometer window</dd></div><div><dt>Decision clock</dt><dd>Window end</dd></div><div><dt>Policy</dt><dd>Accept and score, or abstain</dd></div></dl>
+    </article>
+    <article class="method-panel" id="method-target" aria-labelledby="method-tab-target">
+      <div class="method-copy"><p class="eyebrow">External transfer</p><h3>Apply the fixed policy to FoG-STAR v3</h3><p>Replay target recordings within their original run boundaries. Target labels are reserved for event reconstruction and evaluation. Prior target inspection makes the evaluation exploratory.</p><a href="evidence.html#experiments">Inspect executed experiments and provenance</a></div>
+      <dl class="method-schematic"><div><dt>Policy input</dt><dd>Target sensor windows</dd></div><div><dt>Reference input</dt><dd>Target annotations</dd></div><div><dt>Evaluation</dt><dd>Compare alerts with reference events</dd></div></dl>
+    </article>
+    <article class="method-panel" id="method-audit" aria-labelledby="method-tab-audit">
+      <div class="method-copy"><p class="eyebrow">Reliability endpoints</p><h3>Audit events, exposure, and coverage</h3><p>Match alerts to reference events one to one. Report missed events, unmatched alerts per annotated hour, and window abstention. Assess drift warnings separately from detection performance.</p><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/events.py">Inspect the matching algorithm</a></div>
+      <dl class="method-schematic"><div><dt>Event recall</dt><dd>Matched events / reference events</dd></div><div><dt>False-alert rate</dt><dd>Unmatched alerts / annotated hours</dd></div><div><dt>Abstention</dt><dd>Abstained windows / evaluated windows</dd></div></dl>
+    </article>
+  </div>
+  <div class="method-demo" id="event-audit">
+    <div class="method-demo-head"><div><p class="eyebrow">Synthetic example</p><h3>How matching tolerance changes the audit</h3></div><label for="method-tolerance">Overlap tolerance <select id="method-tolerance"><option value="0">0.0 s</option><option value="0.5">0.5 s</option><option value="1">1.0 s</option></select></label></div>
+    <p>Change the overlap tolerance to see which synthetic alerts acquire a one-to-one match.</p>
+    <figure class="method-timeline" aria-label="Synthetic alert and reference event intervals">
+      <div class="method-track"><b>Reference</b><div class="track-body"><span style="--start:14%;--length:14%">R1</span><span style="--start:45%;--length:11%">R2</span><span style="--start:76%;--length:10%">R3</span></div></div>
+      <div class="method-track"><b>Alerts</b><div class="track-body"><span data-alert="0" style="--start:20%;--length:7%">A1</span><span data-alert="1" style="--start:60%;--length:7%">A2</span><span data-alert="2" style="--start:91%;--length:7%">A3</span></div></div>
+      <div class="method-axis"><span>0 s</span><span>2 s</span><span>4 s</span><span>6 s</span><span>8 s</span><span>10 s</span></div>
+    </figure>
+    <div class="method-audit-results"><dl class="method-metrics" aria-live="polite"><div><dt>Matched</dt><dd id="method-matched">1</dd></div><div><dt>Missed</dt><dd id="method-missed">2</dd></div><div><dt>Unmatched alerts</dt><dd id="method-unmatched">2</dd></div></dl><p id="method-pairs" aria-live="polite">A1 ↔ R1</p></div>
+  </div>
+</section>
+
+<section id="data" aria-labelledby="data-title">
+  <header class="research-deck-heading"><div><p class="eyebrow">Dataset lineage</p><h2 id="data-title">Trace the data across domains.</h2></div><p>Switch between the source used for calibration, the external target, and the annotation audit.</p></header>
+  <div class="research-deck" data-research-deck>
+    <article data-deck-panel data-label="Daphnet" id="dataset-source"><img src="assets/methods-sensor.webp" alt="Concept image of a wearable sensor" loading="lazy"><div><h3>Source · Daphnet</h3><p>Labeled source recordings are used for model fitting and source-only operating rules.</p><a href="https://archive.ics.uci.edu/dataset/245/daphnet+freezing+of+gait">Open the source dataset ↗</a></div></article>
+    <article data-deck-panel data-label="FoG-STAR v3" id="dataset-target"><img src="assets/evidence-calibration.webp" alt="Concept image of sensor calibration" loading="lazy"><div><h3>External target · FoG-STAR v3</h3><p>The target release describes 22 participants. The external evaluation remains exploratory, with scientific interpretation pending.</p><a href="https://doi.org/10.5281/zenodo.17838806">Open the target dataset ↗</a></div></article>
+    <article data-deck-panel data-label="Annotation audit" id="dataset-audit"><img src="assets/metrology.webp" alt="Concept metrology laboratory" loading="lazy"><div><h3>Annotation and event provenance</h3><p>Operational reference events derive from expert sample annotations. Their correspondence with independently reconciled clinical episodes remains unverified.</p><a href="evidence.html#experiment-provenance">Inspect the evidence record ↗</a></div></article>
+  </div>
+</section>
+<section id="figures" aria-labelledby="dataset-portrait-title">
+<p class="eyebrow">EXTERNAL TARGET DATASET</p>
+<h2 id="dataset-portrait-title">Inside the target dataset</h2>
+<div class="dataset-portrait research-deck" data-research-deck>
+<article data-deck-panel data-label="Cohort" id="figure-cohort">
+<div class="dataset-readings">
+<dl><div><dt>Participants in v3</dt><dd>22</dd></div><div><dt>Nominal IMU rate</dt><dd>60 <span>Hz</span></dd></div></dl>
+<div class="dataset-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div><h3>Cohort and acquisition</h3><p>FoG-STAR v3 is the external target for the exploratory evaluation. The cohort and sampling rate describe the dataset release.</p><a href="evidence.html#experiment-provenance">Inspect dataset provenance ↗</a></div>
+</article>
+<article data-deck-panel data-label="Event matching" id="figure-events">
+<div class="dataset-readings">
+<dl><div><dt>Reference interval</dt><dd>R1</dd></div><div><dt>Model alert</dt><dd>A1</dd></div></dl>
+<p>One alert can match at most one reference event.</p>
+</div>
+<div><h3>How alerts become event counts</h3><p>The audit records matched events, missed events, and unmatched alerts. The synthetic timeline shows how overlap tolerance changes those counts.</p><a href="#event-audit">Run the matching audit ↗</a></div>
+</article>
+</div>
+</section>
+<section id="resources" class="research-record" aria-labelledby="research-record-title">
+  <h2 id="research-record-title">Reproducibility and publication</h2>
+  <p class="research-record-intro">Follow the evaluation from its archived dataset inputs through the analysis protocol and recorded workflow runs.</p>
+  <div class="research-record-grid">
+    <figure class="research-record-image">
+      <img src="assets/reproducibility-lab.webp" alt="Concept rendering of a lower-limb robotics calibration bench with optical tracking equipment" width="1200" height="800" loading="lazy">
+      <figcaption>Concept illustration · Instrumented robotics test bench</figcaption>
+    </figure>
+    <div class="research-record-steps" aria-label="Reproducibility records">
+      <details name="reproducibility-record" open>
+        <summary><span><strong>Dataset provenance</strong><small>Release, checksums, and annotation boundaries</small></span></summary>
+        <div class="research-record-detail">
+          <p>Trace the official FoG-STAR v3 release, archived manifests, and how sample-level labels are interpreted when constructing reference events.</p>
+          <a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/FOGSTAR_V3_PROVENANCE.md">Read the dataset provenance audit</a>
+        </div>
+      </details>
+      <details name="reproducibility-record">
+        <summary><span><strong>Validation protocol</strong><small>Source-only policy and event-level endpoints</small></span></summary>
+        <div class="research-record-detail">
+          <p>Inspect the prescribed checks for fixed operating points, one-to-one event matching, alert burden, and participant-level reporting.</p>
+          <a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/SCIENTIFIC_VALIDATION_PROTOCOL.md">Read the scientific validation protocol</a>
+        </div>
+      </details>
+      <details name="reproducibility-record">
+        <summary><span><strong>Workflow runs</strong><small>Execution logs and evidence artifacts</small></span></summary>
+        <div class="research-record-detail">
+          <p>Inspect recorded runs and their attached artifacts. The evidence register tracks the exploratory evaluation and its outstanding audit.</p>
+          <div class="research-record-links"><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/actions">Browse reproducibility workflows</a><a href="evidence.html#experiments">Open the evidence register</a></div>
+        </div>
+      </details>
+    </div>
+  </div>
+  <details class="publication-review">
+    <summary>Manuscript and citation status</summary>
+    <p>Manuscript download and formal citation metadata will be added after scientific and publication-policy review.</p>
+    <a href="evidence.html#evidence-manuscript">Inspect publication and audit milestones ↗</a>
+  </details>
+</section>
+</main><footer><p><strong>Mahsa Keikha, Ph.D.</strong><br>Research inquiries and collaboration: <a href="mailto:mahsa@connectioncare.net">mahsa@connectioncare.net</a></p>SAFE-GAIT is a research prototype, not a medical device or clinical decision-support service.</footer>
+</body></html>
