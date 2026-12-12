@@ -15,6 +15,7 @@ from cross_dataset import load_daphnet, new_model, three_axis_features
 from cross_dataset_invariant import orientation_invariant
 from events import episodes, event_summary
 from shift_supervisor import SourceDistanceGate
+from exposure_sensitivity import clip_alerts
 
 
 def target_blocks(df, hz=60, timestamp_unit="s"):
@@ -60,13 +61,14 @@ def target_blocks(df, hz=60, timestamp_unit="s"):
             decisions.append(float(t[offset + size - 1] + 1 / hz))
         blocks.append({"subject": int(block["subjectID"].iloc[0]),
                        "reference": episodes(t, y, 1 / hz),
+                       "exposure": episodes(t, np.isin(y, [0, 1]).astype(float), 1 / hz),
                        "exposure_seconds": float(np.isin(y, [0, 1]).sum() / hz),
                        "features": np.asarray(features).reshape(-1, 12),
                        "decisions": np.asarray(decisions)})
     return blocks
 
 
-def summarize_policy(blocks, model, gate=None):
+def summarize_policy(blocks, model, gate=None, *, clip_to_exposure=False):
     totals = {"reference_episodes": 0, "event_tp": 0, "event_fn": 0,
               "event_fp": 0, "alerts": 0, "exposure_seconds": 0.,
               "windows": 0, "abstained_windows": 0}
@@ -82,6 +84,8 @@ def summarize_policy(blocks, model, gate=None):
         else:
             accepted = np.empty(0, dtype=bool)
             alerts = []
+        if clip_to_exposure:
+            alerts = clip_alerts(alerts, block["exposure"])
         if block["exposure_seconds"] > 0:
             result = event_summary(block["reference"], alerts, block["exposure_seconds"])
         else:
@@ -113,12 +117,16 @@ def run(daphnet, target_df, timestamp_unit="s"):
     model = new_model().fit(source, source_y)
     blocks = target_blocks(target_df, timestamp_unit=timestamp_unit)
     policies = {"no_gate": summarize_policy(blocks, model)}
+    clipped = {"no_gate": summarize_policy(blocks, model, clip_to_exposure=True)}
     for fraction in (0.8, 0.9, 0.95):
         gate = SourceDistanceGate(fraction).fit(source)
         policies[f"source_retention_{fraction}"] = summarize_policy(blocks, model, gate)
+        clipped[f"source_retention_{fraction}"] = summarize_policy(blocks, model, gate, clip_to_exposure=True)
     return {"status": "post-hoc retrospective FoG-STAR event replay",
             "note": "End-of-window alerts only; abstentions emit no alert; no event tolerance or alert merging",
-            "policies": policies}
+            "policies": policies,
+            "exposure_sensitivity": {"policies": clipped,
+                "note": "Half-open annotated exposure; clipped fragments counted separately. Legacy estimates retained. Not independent validation."}}
 
 
 def main():
