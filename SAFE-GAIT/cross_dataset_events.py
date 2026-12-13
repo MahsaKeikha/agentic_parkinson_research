@@ -18,7 +18,7 @@ from shift_supervisor import SourceDistanceGate
 from exposure_sensitivity import clip_alerts
 
 
-def target_blocks(df, hz=60, timestamp_unit="s"):
+def target_blocks(df, hz=60, timestamp_unit="s", annotation_filter=True):
     """Run-isolated raw episodes and end-of-window feature observations."""
     columns = ["subjectID", "sessionID", "taskID", "timestamp", "fog",
                "back_acc_x", "back_acc_y", "back_acc_z"]
@@ -52,7 +52,7 @@ def target_blocks(df, hz=60, timestamp_unit="s"):
         features, decisions = [], []
         for offset in range(0, len(y) - size + 1, hop):
             sample_labels = y[offset:offset + size]
-            if np.isin(sample_labels, [0, 1]).mean() < 0.9:
+            if annotation_filter and np.isin(sample_labels, [0, 1]).mean() < 0.9:
                 continue
             chunk = x[offset:offset + size]
             if not np.isfinite(chunk).all():
@@ -89,7 +89,7 @@ def summarize_policy(blocks, model, gate=None, *, clip_to_exposure=False):
         if block["exposure_seconds"] > 0:
             result = event_summary(block["reference"], alerts, block["exposure_seconds"])
         else:
-            if block["reference"] or alerts:
+            if block["reference"] or (alerts and clip_to_exposure):
                 raise ValueError("Zero exposure with events or alerts")
             result = {"event_tp": 0, "event_fn": 0, "event_fp": 0}
         row = {"reference_episodes": len(block["reference"]),
@@ -122,7 +122,13 @@ def run(daphnet, target_df, timestamp_unit="s"):
         gate = SourceDistanceGate(fraction).fit(source)
         policies[f"source_retention_{fraction}"] = summarize_policy(blocks, model, gate)
         clipped[f"source_retention_{fraction}"] = summarize_policy(blocks, model, gate, clip_to_exposure=True)
+    blind_blocks = target_blocks(target_df, timestamp_unit=timestamp_unit, annotation_filter=False)
+    blind = {"no_gate": summarize_policy(blind_blocks, model, clip_to_exposure=True)}
+    for fraction in (0.8, 0.9, 0.95):
+        gate = SourceDistanceGate(fraction).fit(source)
+        blind[f"source_retention_{fraction}"] = summarize_policy(blind_blocks, model, gate, clip_to_exposure=True)
     return {"status": "post-hoc retrospective FoG-STAR event replay",
+            "annotation_blind_sensitivity": {"policies": blind, "note": "Window eligibility uses sensor validity only; annotations used for retrospective scoring and exposure clipping. Not prospective validation."},
             "note": "End-of-window alerts only; abstentions emit no alert; no event tolerance or alert merging",
             "policies": policies,
             "exposure_sensitivity": {"policies": clipped,
