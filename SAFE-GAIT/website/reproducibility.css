@@ -1,0 +1,78 @@
+.research-record > h2 {
+  max-width: 32ch;
+  margin-bottom: .65rem;
+}
+.research-record-intro { margin-bottom: 1.45rem; }
+.research-record-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #101925;
+}
+.research-record-image {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  min-height: 310px;
+  margin: 0;
+  background: #0b1421;
+}
+.research-record-image img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.research-record-image figcaption {
+  width: 100%;
+  margin: 0;
+  padding: 2rem 1rem .75rem;
+  color: #eff5ff;
+  background: linear-gradient(transparent,#070b13ee);
+}
+.research-record-steps {
+  display: grid;
+  align-content: start;
+  border-left: 1px solid var(--line);
+}
+.research-record-steps details + details { border-top: 1px solid var(--line); }
+.research-record-steps summary {
+  cursor: pointer;
+  padding: .85rem clamp(.85rem,2vw,1.5rem);
+  color: var(--ink);
+}
+.research-record-steps summary:hover { background: #192a40; }
+.research-record-steps details[open] summary { background: #162438; color: var(--accent); }
+.research-record-steps summary:focus-visible { outline-offset: -3px; }
+.research-record-steps summary span {
+  display: inline-grid;
+  gap: .1rem;
+  vertical-align: middle;
+  max-width: calc(100% - 1.5rem);
+  margin-left: .35rem;
+}
+.research-record-steps summary strong { font-size: 1.05rem; }
+.research-record-steps summary small { font-weight: 400; }
+.research-record-detail { padding: .85rem clamp(.85rem,2vw,1.5rem) 1rem; }
+.research-record-detail p { margin-bottom: .6rem; }
+.research-record-links { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+.publication-review {
+  margin-top: 1rem;
+  padding: .85rem 1.15rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid #cead80;
+  border-radius: 4px;
+  background: #101721;
+}
+.publication-review h3 { font-size: 1rem; margin-bottom: .25rem; }
+.publication-review p { color: var(--muted); margin: 0; }
+@media(max-width: 720px) {
+  .research-record-grid { grid-template-columns: minmax(0,1fr); }
+  .research-record-image { min-height: 220px; }
+  .research-record-steps { border-left: 0; border-top: 1px solid var(--line); }
+}
