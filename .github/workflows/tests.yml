@@ -21,9 +21,9 @@ jobs:
       - name: Tests
         run: python -m pytest -q
       - name: Held-out Parkinson research suite
-        run: python evals/heldout_suite.py
+        run: python -m evals.heldout_suite
       - name: Example
-        run: python examples/example.py
+        run: python -m examples.example
       - name: Smoke run
         run: python run.py
       - name: Upload held-out results
