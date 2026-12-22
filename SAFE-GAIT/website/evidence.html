@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research evidence and progress | SAFE-GAIT</title><meta name="description" content="Traceable SAFE-GAIT experiments, research documentation and robotics development."><link rel="stylesheet" href="safe-gait.css?v=atlas-return"><link rel="stylesheet" href="research-platform.css?v=4"><link rel="stylesheet" href="evidence-register.css?v=4"><link rel="stylesheet" href="atlas-research.css?v=2"><script src="research-inspectors.js?v=1" defer></script><link rel="stylesheet" href="research-workspace.css"><script src="research-workspace.js" defer></script>
+</head><body class="atlas-research research-workspace"><a class="skip" href="#main">Skip to content</a><nav class="site-nav" aria-label="Main navigation">
+<a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span>SAFE-GAIT</a><div class="nav-links"><a href="index.html">Overview</a><a href="physical-ai.html">Physical AI</a><a href="evidence.html" aria-current="page">Evidence</a><a href="index.html#methods">Methods</a></div><div class="site-nav-actions"><a class="atlas-return" href="https://multiagentaiatlas.com/">← AI Atlas</a><a class="source" href="https://github.com/MahsaKeikha/agentic_parkinson_research/tree/safe-gait-research/SAFE-GAIT">GitHub</a></div></nav><main id="main"><header class="hero hero-evidence">
+<img class="hero-img" src="assets/evidence-frontier.webp" alt="" fetchpriority="high" width="1700" height="725">
+<div class="hero-copy"><p class="eyebrow">Open science / Evidence register</p><h1>Research</h1><p class="research-hero-subtitle">evidence register</p><p class="lead">Inspect the executed experiments, dataset provenance, source code and development milestones. The evidence register distinguishes exploratory results from scientific validation.</p>
+<div class="actions"><a class="action primary" href="#experiments">Executed experiments</a><a class="action" href="index.html#resources">Reproducibility</a></div></div>
+<span class="image-label">Concept visualization</span>
+</header>
+<nav class="workspace-map" aria-label="Explore this page">
+  <div class="workspace-map-index">
+    <h2>Explore the research</h2>
+    <div class="workspace-routes"><a href="#evidence-browser" data-image="assets/evidence-calibration.webp" data-description="Filter the claims by record status and find the corresponding artifacts.">Evidence browser</a>
+<a href="#experiments" data-image="assets/motion-lab.webp" data-description="Inspect the executed workflow, dataset provenance and open review work.">Experiments</a>
+<a href="#evidence-robotics" data-image="assets/physical-ai-platform.webp" data-description="Compare the proposed architecture and the planned engineering milestones.">Robotics</a>
+<a href="#evidence-manuscript" data-image="assets/reproducibility-lab.webp" data-description="Inspect manuscript status and the reproducible workflow record.">Publication</a></div>
+  </div>
+  <div class="workspace-preview" hidden>
+    <img src="assets/evidence-calibration.webp" alt="" width="480" height="240" loading="lazy">
+    <div><strong>Evidence browser</strong><p>Filter the claims by record status and find the corresponding artifacts.</p><a class="workspace-open" href="#evidence-browser">Open section ↗</a></div>
+  </div>
+</nav>
+<section id="evidence-browser" aria-labelledby="evidence-browser-title">
+  <header class="research-deck-heading"><div><p class="eyebrow">Traceable research records</p><h2 id="evidence-browser-title">Find the evidence behind each claim.</h2></div><p>Filter the register by dataset, experiment, or development stage.</p></header>
+  <div class="evidence-browser-controls"><label>Search records<input id="evidence-query" type="search" placeholder="Try provenance or workflow"></label><label>Record status<select id="evidence-status"><option value="">All statuses</option><option value="recorded">Recorded</option><option value="pending">Review pending</option><option value="proposed">Proposed</option></select></label><button type="button" id="evidence-clear">Reset filters</button></div>
+  <p id="evidence-count" role="status"></p>
+  <div class="evidence-browser-list">
+    <article data-evidence-status="recorded"><h3>Recorded workflow</h3><p>Full FoG-STAR v3 workflow execution and archived artifacts.</p><a href="#experiment-run">Inspect run and artifacts ↗</a></article>
+    <article data-evidence-status="recorded"><h3>Dataset provenance</h3><p>FoG-STAR v3 source release, participants, sensor rows, and expert annotations.</p><a href="#experiment-provenance">Inspect dataset provenance ↗</a></article>
+    <article data-evidence-status="pending"><h3>Validation and review</h3><p>Exploratory evaluation with audit and scientific interpretation pending.</p><a href="#experiment-review">Inspect the review protocol ↗</a></article>
+    <article data-evidence-status="proposed"><h3>Physical AI prototype</h3><p>Simulation-first architecture and a robotics roadmap.</p><a href="#evidence-robotics">Inspect development status ↗</a></article>
+    <article data-evidence-status="pending"><h3>Manuscript</h3><p>Publication and citation details remain under review.</p><a href="#evidence-manuscript">Inspect publication status ↗</a></article>
+  </div>
+</section>
+<section id="experiments" class="experiment-register" aria-labelledby="experiment-title">
+  <h2 id="experiment-title">Executed experiments</h2>
+  <article class="experiment-feature" aria-labelledby="fogstar-title">
+    <div class="experiment-description">
+      <p class="eyebrow">Cross-dataset evaluation</p>
+      <h3 id="fogstar-title">FoG-STAR v3 exploratory evaluation</h3>
+      <p>The workflow ran the full evaluation. Artifact review, episode reconciliation, and scientific interpretation remain pending.</p>
+      <dl class="experiment-status"><div><dt>Workflow</dt><dd>Completed</dd></div><div><dt>Results audit</dt><dd>Pending</dd></div></dl>
+      <a class="action" href="https://github.com/MahsaKeikha/agentic_parkinson_research/actions/runs/47014639000">View workflow run</a>
+    </div>
+    <figure class="experiment-figure"><img src="assets/evidence-calibration.webp" alt="Concept illustration of a wearable inertial sensor on a calibration fixture" width="1200" height="800" loading="lazy"><figcaption>Concept illustration · Wearable sensor calibration</figcaption></figure>
+  </article>
+  <div class="experiment-records" aria-label="Explore the evidence">
+    <details class="experiment-record" id="experiment-run" name="experiment-record" open>
+      <summary>Run &amp; artifacts</summary>
+      <div class="record-content">
+        <p>Inspect the evaluation workflow, its archived evidence, and the code that checks the input manifest and executes the analysis.</p>
+        <ul class="record-links"><li><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/actions/runs/47014639000">Workflow execution log</a></li><li><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/actions/runs/47014639000/artifacts/15676237782">Archived evidence artifact</a><small>GitHub sign-in may be required.</small></li><li><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/run_verified_v3.py">Evaluation source code</a></li></ul>
+      </div>
+    </details>
+    <details class="experiment-record" id="experiment-provenance" name="experiment-record">
+      <summary>Dataset provenance</summary>
+      <div class="record-content">
+        <p>FoG-STAR v3 supplies the external evaluation data. The published dataset description reports the following counts.</p>
+        <dl class="experiment-metrics"><div><dt>Participants</dt><dd>22</dd></div><div><dt>Sensor rows</dt><dd>329,027</dd></div><div><dt>Expert episodes</dt><dd>101</dd></div></dl>
+        <p>Episode-level correspondence between expert episodes and contiguous positive sensor labels remains unverified.</p>
+        <ul class="record-links"><li><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/FOGSTAR_V3_PROVENANCE.md">Provenance audit</a></li><li><a href="https://zenodo.org/records/17838806">Official FoG-STAR v3 record</a></li></ul>
+      </div>
+    </details>
+    <details class="experiment-record" id="experiment-review" name="experiment-record">
+      <summary>Validation &amp; review</summary>
+      <div class="record-content">
+        <p>The protocol defines source-only model selection, one-to-one event matching, and participant-level reporting. Prior inspection of the FoG-STAR cohort makes the evaluation exploratory.</p>
+        <ul class="record-links"><li><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/SCIENTIFIC_VALIDATION_PROTOCOL.md">Scientific validation protocol</a></li><li><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/ADVERSARIAL_REVIEW_CHECKLIST.md">Review checklist</a></li><li><a href="index.html#methods">Interactive methodology</a></li></ul>
+      </div>
+    </details>
+  </div>
+</section><section id="evidence-robotics" aria-labelledby="evidence-robotics-title"><h2 id="evidence-robotics-title">Physical AI and robotics</h2>
+<div class="research-deck" data-research-deck>
+<article data-deck-panel data-label="Architecture" id="evidence-robotics-architecture"><img src="assets/physical-ai-platform.webp" alt="Concept assistive robotics research platform" loading="lazy" decoding="async"><div><h3>Proposed architecture</h3><p>Simulation-first development of a non-contact mobile robot with independent safety supervision. The hardware prototype remains unvalidated.</p><a href="physical-ai.html#architecture">Inspect robotics architecture ↗</a></div></article>
+<article data-deck-panel data-label="Roadmap" id="evidence-robotics-roadmap"><img src="assets/reproducibility-lab.webp" alt="Concept instrumented robotics calibration bench" loading="lazy" decoding="async"><div><h3>Engineering milestones</h3><p>Explore the engineering sequence from simulation and fault injection through future instrumented prototype work.</p><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/safe-gait-research/SAFE-GAIT/physical-ai/RESEARCH_ROADMAP.md">Read the technical roadmap ↗</a></div></article>
+</div></section>
+<section id="evidence-manuscript" aria-labelledby="evidence-manuscript-title"><h2 id="evidence-manuscript-title">Manuscript and ongoing development</h2>
+<div class="research-deck" data-research-deck>
+<article data-deck-panel data-label="Manuscript status" id="evidence-paper-state"><img src="assets/evidence-calibration.webp" alt="Concept wearable calibration fixture" loading="lazy" decoding="async"><div><h3>Publication status</h3><p>The manuscript is in development. A formal publication link will be provided after scientific and publication-policy review.</p><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/commits/safe-gait-research/">Inspect development history ↗</a></div></article>
+<article data-deck-panel data-label="Experiment history" id="evidence-paper-audit"><img src="assets/methods-sensor.webp" alt="Concept wearable inertial sensing equipment" loading="lazy" decoding="async"><div><h3>Reproducible workflow record</h3><p>Inspect executed experiment and test workflows, including the evidence attached to each recorded run.</p><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/actions">Inspect experiment and test history ↗</a></div></article>
+</div></section><section id="randomized-benchmark" aria-labelledby="randomized-title"><h2 id="randomized-title">Randomized Physical AI fault benchmark</h2><p>Simulation-stage experiment: 6,000 seeded trials across six fault categories, with 80 to 120 ms sampling intervals. The trial design, frame counts and specified supervisor checks were reproduced from the exact repository checkout on December 7, 2026. No clinical or hardware performance is established.</p><dl class="experiment-metrics"><div><dt>Configured trials</dt><dd>6,000</dd></div><div><dt>Nominal frames</dt><dd>92,633</dd></div><div><dt>Fault frames</dt><dd>62,128</dd></div></dl><p><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/ff62dd94f347edbf84c0b1fe57d2c4f3c1474cad/SAFE-GAIT/physical-ai/randomized_fault_benchmark.py">Reproduce benchmark source</a></p></section><section id="recovery-evaluation" aria-labelledby="recovery-title"><h2 id="recovery-title">Simulation-stage safety evaluation</h2><p><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/actions/runs/47939320442">Verified execution log</a> | <a href="https://github.com/MahsaKeikha/agentic_parkinson_research/actions/runs/47939320442/artifacts/16113136686">Archived benchmark outputs</a></p><p>Exact-checkout reproduction of the deterministic supervisor: 6,000 randomized fault trials and nine recovery scenarios. Exact repository checkout reproduced both benchmarks on December 7, 2026 using CPython 3.11.18.</p><dl class="experiment-metrics"><div><dt>Correct fault frames</dt><dd>62,128 / 62,128</dd></div><div><dt>Nominal false stops</dt><dd>0 / 92,633</dd></div><div><dt>Recovery checks</dt><dd>9 / 9</dd></div></dl><figure><svg viewBox="0 0 600 150" role="img" aria-label="All nine recovery scenarios passed the specified software checks" style="width:100%;max-width:600px"><rect x="20" y="45" width="560" height="30" rx="8" fill="#147d79"/><text x="20" y="30" fill="currentColor" font-size="16">Recovery checks: 9 of 9</text><text x="20" y="105" fill="currentColor" font-size="14">Synthetic software tests only</text></svg><figcaption>Source: GitHub Actions exact-checkout reproduction, December 7, 2026. Not clinical efficacy or physical safety.</figcaption></figure><p><a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/9bae0759f557128ead580e6f44ef268e62e604f8/SAFE-GAIT/physical-ai/recovery_results.json">Recovery results</a> | <a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/9bae0759f557128ead580e6f44ef268e62e604f8/SAFE-GAIT/physical-ai/randomized_fault_results.json">Randomized results</a> | <a href="https://github.com/MahsaKeikha/agentic_parkinson_research/blob/9bae0759f557128ead580e6f44ef268e62e604f8/SAFE-GAIT/physical-ai/recovery_benchmark.py">Recovery code</a></p><p>No cue offers occurred during the short post-reset observation; eventual cue recovery remains untested. No patient-facing deployment is authorized.</p></section></main><footer><p><strong>Mahsa Keikha, Ph.D.</strong><br><a href="mailto:mahsa@connectioncare.net">mahsa@connectioncare.net</a></p>Research prototype, not a clinical service.</footer></body></html>

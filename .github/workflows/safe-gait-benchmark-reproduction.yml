@@ -1,0 +1,30 @@
+name: SAFE-GAIT benchmark reproduction
+on:
+  push:
+    branches: [safe-gait-research]
+    paths:
+      - 'SAFE-GAIT/physical-ai/**'
+      - '.github/workflows/safe-gait-benchmark-reproduction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Execute committed experiments
+        run: |
+          mkdir -p benchmark-output
+          python SAFE-GAIT/physical-ai/randomized_fault_benchmark.py > benchmark-output/randomized.json
+          python SAFE-GAIT/physical-ai/recovery_benchmark.py > benchmark-output/recovery.json
+          git rev-parse HEAD > benchmark-output/commit.txt
+          python --version > benchmark-output/python.txt
+          cat benchmark-output/*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: safe-gait-benchmark-reproduction
+          path: benchmark-output/

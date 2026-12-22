@@ -1,0 +1,20 @@
+name: SAFE-GAIT Manuscript PDF
+on:
+  push:
+    branches: [safe-gait-research]
+    paths: ['.github/workflows/safe-gait-manuscript-pdf.yml', 'SAFE-GAIT/paper/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y texlive-publishers texlive-latex-extra texlive-fonts-recommended latexmk
+      - run: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+        working-directory: SAFE-GAIT/paper
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SAFE-GAIT-manuscript
+          path: SAFE-GAIT/paper/main.pdf
